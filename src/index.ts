@@ -1,51 +1,54 @@
 /**
+ * @bepalo/rjson
+ * A compact, URL-friendly serialization format that is smaller than JSON while remaining human-readable and fast to parse.
+ *
+ * @author Natnael Eshetu
+ *
+ */
+
+/**
  * Character codes
  */
-const Constants = {
-  ObjectStart: "(".charCodeAt(0),
-  ObjectEnd: ")".charCodeAt(0),
-  ArrayStart0: "_".charCodeAt(0),
-  ArrayStart1: "(".charCodeAt(0),
-  ArrayEnd0: ")".charCodeAt(0),
-  ArrayEnd1: "_".charCodeAt(0),
-  MappedStart0: "~".charCodeAt(0),
-  MappedStart1: "(".charCodeAt(0),
-  MappedEnd0: ")".charCodeAt(0),
-  MappedEnd1: "~".charCodeAt(0),
-  STRSSingle: "'".charCodeAt(0),
-  STRESingle: "'".charCodeAt(0),
-  STRSDouble: '"'.charCodeAt(0),
-  STREDouble: '"'.charCodeAt(0),
-  STRSTick: "`".charCodeAt(0),
-  STRETick: "`".charCodeAt(0),
-  Escape: "\\".charCodeAt(0),
-  CCA: "A".charCodeAt(0),
-  CCZ: "Z".charCodeAt(0),
-  CCa: "a".charCodeAt(0),
-  CCz: "z".charCodeAt(0),
-  CCUnderScore: "_".charCodeAt(0),
-  CCDot: ".".charCodeAt(0),
-  CC0: "0".charCodeAt(0),
-  CC9: "9".charCodeAt(0),
-  CCE: "E".charCodeAt(0),
-  CCe: "e".charCodeAt(0),
-  CCMinus: "-".charCodeAt(0),
-  CCPlus: "+".charCodeAt(0),
-  CCDecimalPoint: ".".charCodeAt(0),
-  CCC: ":".charCodeAt(0),
-  CCKeyValueSeparator: ":".charCodeAt(0),
-  CCValueSeparator: ",".charCodeAt(0),
-  CCTrue: "T".charCodeAt(0),
-  CCFalse: "F".charCodeAt(0),
-  CCNull: "N".charCodeAt(0),
-  CCUndefined: "U".charCodeAt(0),
-  CCNaN: "X".charCodeAt(0),
-  CCInf: "I".charCodeAt(0),
-  CCSpace: " ".charCodeAt(0),
-  CCNewLine: "\n".charCodeAt(0),
-  CCCarrRet: "\r".charCodeAt(0),
-  CCTab: "\t".charCodeAt(0),
-} as const;
+
+const CCObjectStart = "(".charCodeAt(0);
+const CCObjectEnd = ")".charCodeAt(0);
+const CCArrayStart0 = "_".charCodeAt(0);
+const CCArrayStart1 = "(".charCodeAt(0);
+const CCArrayEnd0 = ")".charCodeAt(0);
+const CCArrayEnd1 = "_".charCodeAt(0);
+const CCMappedStart0 = "~".charCodeAt(0);
+const CCMappedStart1 = "(".charCodeAt(0);
+const CCMappedEnd0 = ")".charCodeAt(0);
+const CCMappedEnd1 = "~".charCodeAt(0);
+const CCSTRSSingle = "'".charCodeAt(0);
+const CCSTRSDouble = '"'.charCodeAt(0);
+const CCSTRSTick = "`".charCodeAt(0);
+const CCEscape = "\\".charCodeAt(0);
+const CCA = "A".charCodeAt(0);
+const CCZ = "Z".charCodeAt(0);
+const CCa = "a".charCodeAt(0);
+const CCz = "z".charCodeAt(0);
+const CCUnderScore = "_".charCodeAt(0);
+const CCDot = ".".charCodeAt(0);
+const CC0 = "0".charCodeAt(0);
+const CC9 = "9".charCodeAt(0);
+const CCE = "E".charCodeAt(0);
+const CCe = "e".charCodeAt(0);
+const CCMinus = "-".charCodeAt(0);
+const CCPlus = "+".charCodeAt(0);
+const CCDecimalPoint = ".".charCodeAt(0);
+const CCKeyValueSeparator = ":".charCodeAt(0);
+const CCValueSeparator = ",".charCodeAt(0);
+const CCTrue = "T".charCodeAt(0);
+const CCFalse = "F".charCodeAt(0);
+const CCNull = "N".charCodeAt(0);
+const CCUndefined = "U".charCodeAt(0);
+const CCNaN = "X".charCodeAt(0);
+const CCInf = "I".charCodeAt(0);
+const CCSpace = " ".charCodeAt(0);
+const CCNewLine = "\n".charCodeAt(0);
+const CCCarrRet = "\r".charCodeAt(0);
+const CCTab = "\t".charCodeAt(0);
 
 export class RJSONParseError extends Error {
   constructor(
@@ -56,7 +59,7 @@ export class RJSONParseError extends Error {
     public token: string,
   ) {
     super(
-      `[RJSON] '${message}' '${token}' at index ${index}: \`${source.slice(
+      `[RJSON] '${message}' '${token}' at index ${index}: \`${source.substring(
         Math.max(0, index - 20),
         index + 1,
       )}\``,
@@ -87,20 +90,19 @@ interface ParseRJSONState {
  * Check if charChode is alpha numeric
  */
 const isAlpha = (charCode: number): boolean =>
-  (charCode >= Constants.CCa && charCode <= Constants.CCz) ||
-  (charCode >= Constants.CCA && charCode <= Constants.CCZ);
+  (charCode >= CCa && charCode <= CCz) || (charCode >= CCA && charCode <= CCZ);
 
 /**
  * Check if charChode is digit
  */
 const isDigit = (charCode: number): boolean =>
-  charCode >= Constants.CC0 && charCode <= Constants.CC9;
+  charCode >= CC0 && charCode <= CC9;
 
 /**
  * Check if charChode is valid initial identifier
  */
 const isIdentifier0 = (charCode: number): boolean =>
-  isAlpha(charCode) || charCode === Constants.CCUnderScore;
+  isAlpha(charCode) || charCode === CCUnderScore;
 
 /**
  * Check if charChode is valid non-initial identifier
@@ -108,11 +110,11 @@ const isIdentifier0 = (charCode: number): boolean =>
 const isIdentifier1 = (charCode: number): boolean =>
   isAlpha(charCode) ||
   isDigit(charCode) ||
-  charCode === Constants.CCUnderScore ||
-  charCode === Constants.CCDot;
+  charCode === CCUnderScore ||
+  charCode === CCDot;
 
 /**
- * Prese Key
+ * Parse Key
  */
 const parseRJSONKey = (
   source: string,
@@ -123,10 +125,10 @@ const parseRJSONKey = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
@@ -147,9 +149,9 @@ const parseRJSONKey = (
           );
         }
         return "";
-      case Constants.STRSSingle:
-      case Constants.STRSDouble:
-      case Constants.STRSTick:
+      case CCSTRSSingle:
+      case CCSTRSDouble:
+      case CCSTRSTick:
         if (state.forbidTextKeys) {
           throw new RJSONParseError(
             source,
@@ -173,15 +175,14 @@ const parseRJSONKey = (
   }
   const s = state.i;
   let e = s;
-  let _break = false;
   let _space = false;
-  for (state.i++; state.i < state.end; state.i++) {
+  scan: for (state.i++; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         if (!_space) {
           _space = true;
           e = state.i;
@@ -192,8 +193,7 @@ const parseRJSONKey = (
         if (!_space) {
           e = state.i;
         }
-        _break = true;
-        break;
+        break scan;
       default:
         if (_space) {
           throw new RJSONParseError(
@@ -213,9 +213,8 @@ const parseRJSONKey = (
           );
         }
     }
-    if (_break) break;
   }
-  return source.slice(s, e);
+  return source.substring(s, e);
 };
 
 /**
@@ -225,14 +224,14 @@ const parseRJSONText = (source: string, state: ParseRJSONState): string => {
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
-      case Constants.STRSSingle:
-      case Constants.STRSDouble:
-      case Constants.STRSTick:
+      case CCSTRSSingle:
+      case CCSTRSDouble:
+      case CCSTRSTick:
         break;
       default:
         throw new RJSONParseError(
@@ -251,21 +250,21 @@ const parseRJSONText = (source: string, state: ParseRJSONState): string => {
   let result = "";
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
-    if (state.charCode === Constants.Escape) {
+    if (state.charCode === CCEscape) {
       switch (source.charCodeAt(state.i + 1)) {
         case textDelimiter:
-        case Constants.Escape:
-          result += source.slice(j, state.i);
+        case CCEscape:
+          result += source.substring(j, state.i);
           j = ++state.i;
           continue;
       }
     } else if (state.charCode === textDelimiter) {
-      result += source.slice(j, state.i);
+      result += source.substring(j, state.i);
       state.i++;
       break;
     }
   }
-  if (state.charCode !== textDelimiter && state.charCode !== Constants.Escape) {
+  if (state.charCode !== textDelimiter && state.charCode !== CCEscape) {
     throw new RJSONParseError(
       source,
       state,
@@ -286,40 +285,37 @@ const parseRJSONNumber = (
   endCharCode?: number,
 ): number => {
   let s = state.i;
-  let sign = undefined;
+  let sign: number = 1;
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
-      case Constants.CCMinus:
+      case CCMinus:
         sign = -1;
         s = state.i;
         break;
-      case Constants.CCPlus:
+      case CCPlus:
         sign = 1;
         s = state.i;
         break;
     }
     break;
   }
-  let decimalPointsCount = state.charCode === Constants.CCDecimalPoint ? 1 : 0;
-  let eCount =
-    state.charCode === Constants.CCE || state.charCode === Constants.CCe
-      ? 1
-      : 0;
+  let decimalPointsCount = state.charCode === CCDecimalPoint ? 1 : 0;
+  let eCount = state.charCode === CCE || state.charCode === CCe ? 1 : 0;
   let digitsAfterE = 0;
-  let _break = false;
-  for (state.i++; state.i < state.end; state.i++) {
+  let isFloating = decimalPointsCount > 0 || eCount > 0;
+  scan: for (state.i++; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCInf:
+      case CCInf:
         state.i++;
-        return sign != null && sign < 0 ? -Infinity : Infinity;
-      case Constants.CCDecimalPoint:
+        return sign < 0 ? -Infinity : Infinity;
+      case CCDecimalPoint:
         if (decimalPointsCount > 0) {
           throw new RJSONParseError(
             source,
@@ -330,9 +326,10 @@ const parseRJSONNumber = (
           );
         }
         decimalPointsCount++;
+        isFloating = true;
         continue;
-      case Constants.CCE:
-      case Constants.CCe:
+      case CCE:
+      case CCe:
         if (eCount > 0) {
           throw new RJSONParseError(
             source,
@@ -343,9 +340,10 @@ const parseRJSONNumber = (
           );
         }
         eCount++;
+        isFloating = true;
         continue;
-      case Constants.CCMinus:
-      case Constants.CCPlus:
+      case CCMinus:
+      case CCPlus:
         if (eCount === 0) {
           throw new RJSONParseError(
             source,
@@ -356,25 +354,11 @@ const parseRJSONNumber = (
           );
         }
         continue;
-      case 48:
-      case 49:
-      case 50:
-      case 51:
-      case 52:
-      case 53:
-      case 54:
-      case 55:
-      case 56:
-      case 57:
-        if (eCount > 0) {
-          digitsAfterE++;
-        }
-        continue;
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
-      case Constants.CCValueSeparator:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
+      case CCValueSeparator:
       case endCharCode: {
         // check for incomplete values like 1e+
         if (eCount > 0 && digitsAfterE === 0) {
@@ -386,12 +370,15 @@ const parseRJSONNumber = (
             source.charAt(state.i),
           );
         }
-        _break = true;
-        break;
+        break scan;
       }
-    }
-    if (_break) {
-      break;
+      default:
+        if (state.charCode >= CC0 && state.charCode <= CC9) {
+          if (eCount > 0) {
+            digitsAfterE++;
+          }
+          continue;
+        }
     }
     throw new RJSONParseError(
       source,
@@ -402,7 +389,6 @@ const parseRJSONNumber = (
     );
   }
   // check for incomplete values like 1e+
-  // check for incomplete values like 1e+
   if (eCount > 0 && digitsAfterE === 0) {
     throw new RJSONParseError(
       source,
@@ -412,7 +398,9 @@ const parseRJSONNumber = (
       source.charAt(state.i),
     );
   }
-  return Number.parseFloat(source.slice(s, state.i));
+  return isFloating
+    ? Number.parseFloat(source.substring(s, state.i))
+    : Number.parseInt(source.substring(s, state.i));
 };
 
 /**
@@ -426,56 +414,53 @@ const parseRJSONValue = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
   switch (state.charCode) {
-    case Constants.CCValueSeparator:
-    case Constants.ObjectEnd:
-    case Constants.ArrayEnd0: {
+    case CCValueSeparator:
+    case CCObjectEnd:
+    case CCArrayEnd0: {
       return undefined;
     }
-    case Constants.CCNull: {
+    case CCNull: {
       state.i++;
       return null;
     }
-    case Constants.CCUndefined: {
+    case CCUndefined: {
       state.i++;
       return undefined;
     }
-    case Constants.CCTrue:
-    case Constants.CCFalse: {
+    case CCTrue:
+    case CCFalse: {
       state.i++;
-      return state.charCode === Constants.CCTrue;
+      return state.charCode === CCTrue;
     }
-    case Constants.STRSSingle:
-    case Constants.STRSDouble:
-    case Constants.STRSTick: {
+    case CCSTRSSingle:
+    case CCSTRSDouble:
+    case CCSTRSTick: {
       return parseRJSONText(source, state);
     }
-    case Constants.CCNaN: {
+    case CCNaN: {
       state.i++;
       return NaN;
     }
-    case Constants.CCInf: {
+    case CCInf: {
       state.i++;
       return Infinity;
     }
-    case Constants.CCMinus:
-    case Constants.CCPlus:
-    case Constants.CCDecimalPoint: {
+    case CCMinus:
+    case CCPlus:
+    case CCDecimalPoint: {
       return parseRJSONNumber(source, state, endCharCode);
     }
     default: {
-      if (
-        !isDigit(state.charCode) &&
-        state.charCode !== Constants.CCDecimalPoint
-      ) {
+      if (!isDigit(state.charCode) && state.charCode !== CCDecimalPoint) {
         if (endCharCode != null && state.charCode === endCharCode) {
           break;
         }
@@ -499,15 +484,15 @@ const parseRJSONArray = (source: string, state: ParseRJSONState): unknown[] => {
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
-  if (state.charCode !== Constants.ArrayStart0) {
+  if (state.charCode !== CCArrayStart0) {
     throw new RJSONParseError(
       source,
       state,
@@ -517,7 +502,7 @@ const parseRJSONArray = (source: string, state: ParseRJSONState): unknown[] => {
     );
   }
   state.charCode = source.charCodeAt(++state.i);
-  if (state.charCode !== Constants.ArrayStart1) {
+  if (state.charCode !== CCArrayStart1) {
     throw new RJSONParseError(
       source,
       state,
@@ -531,32 +516,32 @@ const parseRJSONArray = (source: string, state: ParseRJSONState): unknown[] => {
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode === Constants.ArrayEnd0) break;
-    const value = parseRJSONEntity(source, state, Constants.ArrayEnd0);
+    if (state.charCode === CCArrayEnd0) break;
+    const value = parseRJSONEntity(source, state, CCArrayEnd0);
     result.push(value);
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode === Constants.ArrayEnd0) {
+    if (state.charCode === CCArrayEnd0) {
       break;
     }
-    if (state.charCode !== Constants.CCValueSeparator) {
+    if (state.charCode !== CCValueSeparator) {
       throw new RJSONParseError(
         source,
         state,
@@ -567,7 +552,7 @@ const parseRJSONArray = (source: string, state: ParseRJSONState): unknown[] => {
     }
   }
   state.charCode = source.charCodeAt(state.i);
-  if (state.charCode !== Constants.ArrayEnd0) {
+  if (state.charCode !== CCArrayEnd0) {
     throw new RJSONParseError(
       source,
       state,
@@ -577,7 +562,7 @@ const parseRJSONArray = (source: string, state: ParseRJSONState): unknown[] => {
     );
   }
   state.charCode = source.charCodeAt(++state.i);
-  if (state.charCode !== Constants.ArrayEnd1) {
+  if (state.charCode !== CCArrayEnd1) {
     throw new RJSONParseError(
       source,
       state,
@@ -600,16 +585,16 @@ const parseRJSONMappedArray = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
   state.charCode = source.charCodeAt(state.i);
-  if (state.charCode !== Constants.MappedStart0) {
+  if (state.charCode !== CCMappedStart0) {
     throw new RJSONParseError(
       source,
       state,
@@ -623,12 +608,12 @@ const parseRJSONMappedArray = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
-      case Constants.Escape:
+      case CCEscape:
         escapeValue = true;
         state.i++;
         break;
@@ -638,20 +623,20 @@ const parseRJSONMappedArray = (
   const value = parseRJSONEntity(
     source,
     state,
-    escapeValue ? undefined : Constants.MappedStart1,
+    escapeValue ? undefined : CCMappedStart1,
   );
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
-  if (state.charCode !== Constants.MappedStart1) {
+  if (state.charCode !== CCMappedStart1) {
     throw new RJSONParseError(
       source,
       state,
@@ -665,39 +650,34 @@ const parseRJSONMappedArray = (
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode === Constants.MappedEnd0) {
+    if (state.charCode === CCMappedEnd0) {
       break;
     }
-    const key = parseRJSONKey(
-      source,
-      state,
-      Constants.CCValueSeparator,
-      Constants.MappedEnd0,
-    );
+    const key = parseRJSONKey(source, state, CCValueSeparator, CCMappedEnd0);
     result[key] = value;
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode === Constants.MappedEnd0) {
+    if (state.charCode === CCMappedEnd0) {
       break;
     }
-    if (state.charCode !== Constants.CCValueSeparator) {
+    if (state.charCode !== CCValueSeparator) {
       throw new RJSONParseError(
         source,
         state,
@@ -710,15 +690,15 @@ const parseRJSONMappedArray = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
-  if (state.charCode !== Constants.MappedEnd0) {
+  if (state.charCode !== CCMappedEnd0) {
     throw new RJSONParseError(
       source,
       state,
@@ -728,7 +708,7 @@ const parseRJSONMappedArray = (
     );
   }
   state.charCode = source.charCodeAt(++state.i);
-  if (state.charCode !== Constants.MappedEnd1) {
+  if (state.charCode !== CCMappedEnd1) {
     throw new RJSONParseError(
       source,
       state,
@@ -751,15 +731,15 @@ const parseRJSONObject = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
-  if (state.charCode !== Constants.ObjectStart) {
+  if (state.charCode !== CCObjectStart) {
     throw new RJSONParseError(
       source,
       state,
@@ -768,7 +748,7 @@ const parseRJSONObject = (
       source.charAt(state.i),
     );
   }
-  if (state.charCode === Constants.ObjectEnd) {
+  if (state.charCode === CCObjectEnd) {
     return {};
   }
   const result: Record<string, unknown> = {};
@@ -776,35 +756,30 @@ const parseRJSONObject = (
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode === Constants.ObjectEnd) {
+    if (state.charCode === CCObjectEnd) {
       break;
     }
-    const key = parseRJSONKey(
-      source,
-      state,
-      Constants.CCKeyValueSeparator,
-      Constants.ObjectEnd,
-    );
+    const key = parseRJSONKey(source, state, CCKeyValueSeparator, CCObjectEnd);
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode !== Constants.CCKeyValueSeparator) {
+    if (state.charCode !== CCKeyValueSeparator) {
       throw new RJSONParseError(
         source,
         state,
@@ -814,35 +789,35 @@ const parseRJSONObject = (
       );
     }
     state.charCode = source.charCodeAt(++state.i);
-    const value = parseRJSONEntity(source, state, Constants.ObjectEnd);
+    const value = parseRJSONEntity(source, state, CCObjectEnd);
     result[key] = value;
     for (; state.i < state.end; state.i++) {
       state.charCode = source.charCodeAt(state.i);
       switch (state.charCode) {
-        case Constants.CCSpace:
-        case Constants.CCNewLine:
-        case Constants.CCCarrRet:
-        case Constants.CCTab:
+        case CCSpace:
+        case CCNewLine:
+        case CCCarrRet:
+        case CCTab:
           continue;
       }
       break;
     }
-    if (state.charCode === Constants.ObjectEnd) {
+    if (state.charCode === CCObjectEnd) {
       break;
     }
   }
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
   }
-  if (state.charCode !== Constants.ObjectEnd) {
+  if (state.charCode !== CCObjectEnd) {
     throw new RJSONParseError(
       source,
       state,
@@ -866,10 +841,10 @@ const parseRJSONEntity = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
@@ -877,11 +852,11 @@ const parseRJSONEntity = (
   switch (state.charCode) {
     case endCharCode:
       return undefined;
-    case Constants.ArrayStart0:
+    case CCArrayStart0:
       return parseRJSONArray(source, state);
-    case Constants.ObjectStart:
+    case CCObjectStart:
       return parseRJSONObject(source, state);
-    case Constants.MappedStart0:
+    case CCMappedStart0:
       return parseRJSONMappedArray(source, state);
     default:
       return parseRJSONValue(source, state, endCharCode);
@@ -901,7 +876,7 @@ const parseRJSONEntity = (
  * // → [1, 2, 3]
  *
  * @example
- * parseRJSON('(name:'John',age:30)');
+ * parseRJSON('(name:"John",age:30)');
  * // → { name: "John", age: 30 }
  *
  * @example
@@ -927,10 +902,10 @@ export const parseRJSON = (
   for (; state.i < state.end; state.i++) {
     state.charCode = source.charCodeAt(state.i);
     switch (state.charCode) {
-      case Constants.CCSpace:
-      case Constants.CCNewLine:
-      case Constants.CCCarrRet:
-      case Constants.CCTab:
+      case CCSpace:
+      case CCNewLine:
+      case CCCarrRet:
+      case CCTab:
         continue;
     }
     break;
@@ -942,8 +917,9 @@ export const parseRJSON = (
       "Extra tokens at the end",
       state.i,
       source.length - state.i > 20
-        ? source.slice(state.i, Math.min(state.i + 20, source.length)) + "..."
-        : source.slice(state.i),
+        ? source.substring(state.i, Math.min(state.i + 20, source.length)) +
+            "..."
+        : source.substring(state.i),
     );
   }
   return result;
@@ -968,15 +944,17 @@ export function rjson(
   strings: TemplateStringsArray,
   ...values: unknown[]
 ): unknown {
-  const source =
-    strings[0] + values.map((v, i) => `${v}${strings[i + 1]}`).join("");
+  let source = strings[0];
+  for (let i = 0; i < values.length; i++) {
+    source += `${values[i]}${strings[i + 1]}`;
+  }
   return parseRJSON(source as string);
 }
 
 /**
  * Serializes a string into an RJSON key format. Adds quotes if needed.
  *
- * @param data - The string to serialize.
+ * @param key - The string to serialize.
  * @returns RJSON string representing the key.
  *
  * @example
@@ -1021,9 +999,17 @@ export const stringifyRJSONKey = (key: string): string => {
  * // → "_(1,'hello',T)_"
  */
 export const stringifyRJSONArray = (data: unknown[]): string => {
+  if (data.length === 0) return "_()_";
+  const e0 = data[0];
+  let s = "_(" + (e0 === undefined ? "" : stringifyRJSON(e0));
   const lastElement =
     data.length > 0 && data[data.length - 1] === undefined ? "," : "";
-  return `_(${data.map((e) => (e === undefined ? "" : stringifyRJSON(e))).join(",")}${lastElement})_`;
+  for (let i = 1; i < data.length; i++) {
+    const e = data[i];
+    s += "," + (e === undefined ? "" : stringifyRJSON(e));
+  }
+  s += lastElement + ")_";
+  return s;
 };
 
 /**
@@ -1037,9 +1023,18 @@ export const stringifyRJSONArray = (data: unknown[]): string => {
  * // → "(a:1,b:'test')"
  */
 export const stringifyRJSONObject = (data: Record<string, unknown>): string => {
-  return `(${Object.entries(data)
-    .map(([k, v]) => `${stringifyRJSONKey(k)}:${stringifyRJSON(v)}`)
-    .join(",")})`;
+  const keys = Object.keys(data);
+  if (keys.length === 0) return "()";
+  const k0 = keys[0];
+  const v0 = data[k0];
+  let s = "(" + `${stringifyRJSONKey(k0)}:${stringifyRJSON(v0)}`;
+  for (let i = 1; i < keys.length; i++) {
+    const k = keys[i];
+    const v = data[k];
+    s += `,${stringifyRJSONKey(k)}:${stringifyRJSON(v)}`;
+  }
+  s += ")";
+  return s;
 };
 
 /**
@@ -1068,37 +1063,16 @@ export const stringifyRJSONMappedArray = (
   data: unknown[],
 ): string => {
   const escape = typeof value === "object" && !Array.isArray(value) ? "\\" : "";
-  return `~${escape}${stringifyRJSON(value)}(${data.map((d) => stringifyRJSONKey(String(d))).join(",")})~`;
-};
-
-/**
- * Get delimiter index by charCode
- */
-const delimiterIndex = (charCode: number): number => {
-  switch (charCode) {
-    case Constants.STRSSingle:
-      return 0;
-    case Constants.STRSDouble:
-      return 1;
-    case Constants.STRSTick:
-      return 2;
+  if (data.length === 0) {
+    return `~${escape}${stringifyRJSON(value)}()~`;
   }
-  return -1;
-};
-
-/**
- * Get delimiter from index
- */
-const delimiterFromIndex = (index: number): string => {
-  switch (index) {
-    case 0:
-      return String.fromCharCode(Constants.STRSSingle);
-    case 1:
-      return String.fromCharCode(Constants.STRSDouble);
-    case 2:
-    default:
-      return String.fromCharCode(Constants.STRSTick);
+  let s = `~${escape}${stringifyRJSON(value)}(${stringifyRJSONKey(String(data[0]))}`;
+  for (let i = 1; i < data.length; i++) {
+    s += "," + stringifyRJSONKey(String(data[i]));
   }
+  s += ")~";
+  return s;
+  // return `~${escape}${stringifyRJSON(value)}(${data.map((d) => stringifyRJSONKey(String(d))).join(",")})~`;
 };
 
 /**
@@ -1114,47 +1088,58 @@ const delimiterFromIndex = (index: number): string => {
  */
 export const stringifyRJSONText = (data: string): string => {
   if (data === "") return "''";
-  data = data.replaceAll("\\", "\\\\");
-  const foundDelimiters = new Array<number>(3).fill(0);
+  let delim0Count = 0;
+  let delim1Count = 0;
+  let delim2Count = 0;
   for (let i = 0; i < data.length; i++) {
     const charCode = data.charCodeAt(i);
     switch (charCode) {
-      case Constants.STRSSingle:
-      case Constants.STRSDouble:
-      case Constants.STRSTick:
-        foundDelimiters[delimiterIndex(charCode)]++;
-        continue;
+      case CCSTRSSingle:
+        delim0Count++;
+        break;
+      case CCSTRSDouble:
+        delim1Count++;
+        break;
+      case CCSTRSTick:
+        delim2Count++;
+        break;
     }
   }
-  let minDelimitterIndex = -1;
-  for (let i = 0; i < foundDelimiters.length; i++) {
-    const foundDelimiter = foundDelimiters[i];
-    if (foundDelimiter > 0) {
-      if (minDelimitterIndex < 0) {
-        minDelimitterIndex = i;
-      } else if (foundDelimiter < foundDelimiters[minDelimitterIndex]) {
-        minDelimitterIndex = i;
-      }
+  const delim =
+    delim0Count === 0
+      ? "'"
+      : delim1Count === 0
+        ? '"'
+        : delim2Count === 0
+          ? "`"
+          : delim0Count < delim1Count
+            ? delim0Count < delim2Count
+              ? "'"
+              : "`"
+            : delim1Count < delim2Count
+              ? '"'
+              : "`";
+  let s = delim;
+  const delimCharCode = delim.charCodeAt(0);
+  let lastI = 0;
+  for (let i = 0; i < data.length; i++) {
+    const charCode = data.charCodeAt(i);
+    switch (charCode) {
+      case CCEscape:
+        s += data.substring(lastI, i) + "\\\\";
+        lastI = i + 1;
+        break;
+      case delimCharCode:
+        s += data.substring(lastI, i) + "\\" + delim;
+        lastI = i + 1;
+        break;
     }
   }
-  // const appendChar =
-  //   data.length > 0 &&
-  //   data.charCodeAt(data.length - 1) === Constants.Escape &&
-  //   (data.length > 1
-  //     ? data.charCodeAt(data.length - 2) !== Constants.Escape
-  //     : true)
-  //     ? "\\"
-  //     : "";
-  if (foundDelimiters[0] === 0) {
-    return `'${data}'`;
-  } else if (foundDelimiters[1] === 0) {
-    return `"${data}"`;
-  } else if (foundDelimiters[2] === 0) {
-    return `\`${data}\``;
-  } else {
-    const delim = delimiterFromIndex(minDelimitterIndex) as string;
-    return `${delim}${data.replaceAll(delim, "\\" + delim)}${delim}`;
+  if (lastI < data.length) {
+    s += data.substring(lastI);
   }
+  s += delim;
+  return s;
 };
 
 /**
@@ -1173,20 +1158,22 @@ export const stringifyRJSONText = (data: string): string => {
  * stringifyRJSONNumber(-0);     // → "-0"
  */
 export const stringifyRJSONNumber = (data: number): string => {
-  if (isNaN(data)) {
-    return String.fromCharCode(Constants.CCNaN);
-  } else if (!isFinite(data)) {
-    if (data < 0) {
-      return "-" + String.fromCharCode(Constants.CCInf);
+  if (Number.isFinite(data)) {
+    if (data === 0) {
+      return Object.is(data, -0) ? "-0" : "0";
     } else {
-      return String.fromCharCode(Constants.CCInf);
+      return data.toString();
     }
-  } else if (data === 0) {
-    return Object.is(data, -0) ? "-0" : "0";
+  } else if (isNaN(data)) {
+    return String.fromCharCode(CCNaN);
+  } else {
+    // Infinity or -Infinity
+    if (data < 0) {
+      return "-" + String.fromCharCode(CCInf);
+    } else {
+      return String.fromCharCode(CCInf);
+    }
   }
-  const expo = data.toExponential();
-  const norm = data.toString();
-  return norm.length <= expo.length ? norm : expo;
 };
 
 /**
@@ -1214,7 +1201,7 @@ export const stringifyRJSONBoolean = (data: boolean): string => {
  *   Number: 0 | -123 | 3.1415 | 2.8e+100
  *   Boolean: T | F
  *   Undefined: U
- *   Null: N | <empty>
+ *   Null: N
  *   NaN: X
  *   Infinity: I
  *  -Infinity: -I

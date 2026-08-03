@@ -2,312 +2,340 @@
 
 | 🕙 Start time | ⌛ Duration |
 | --- | ---: |
-| 6/5/2026, 3:52:42 PM | 0.844 s |
+| 8/4/2026, 2:00:40 AM | 0.941 s |
 
 | | ✅ Passed | ❌ Failed | ⏩ Skipped | 🚧 Todo | ⚪ Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-|Test Suites|49|0|0|0|49|
-|Tests|248|0|0|0|248|
+|Test Suites|28|0|0|0|28|
+|Tests|297|0|0|0|297|
 
-## ✅ <a id="file0" href="#file0">tests/parser.test.js</a>
+## ✅ <a id="file0" href="#file0">tests/rjson.test.js</a>
 
-248 passed, 0 failed, 0 skipped, 0 todo, done in 79.57753300000013 s
+297 passed, 0 failed, 0 skipped, 0 todo, done in 82.03941899999995 s
 
 ```
-✅ RJSON.parse - Objects
-   ✅ should parse simple object
-   ✅ should parse object with multiple properties
-   ✅ should parse nested objects
-   ✅ should parse object with numeric keys
-   ✅ should parse object with dot notation keys
-   ✅ should parse object with quoted keys
-   ✅ should parse empty object
-   ✅ should parse object with empty value (undefined)
-✅ RJSON.parse - Arrays
-   ✅ should parse simple array
-   ✅ should parse array with strings
-   ✅ should parse array with mixed types
-   ✅ should parse array with booleans
-   ✅ should parse nested arrays
-✅ RJSON.parse - Strings
-   ✅ should parse single quoted string
-   ✅ should parse double quoted string
-   ✅ should parse backtick quoted string
-   ✅ should parse string with escaped quotes
-✅ RJSON.parse - Numbers
-   ✅ should parse integer
-   ✅ should parse negative number
-   ✅ should parse positive number with plus sign
-   ✅ should parse decimal number
-   ✅ should parse scientific notation lowercase e
-   ✅ should parse scientific notation uppercase E
-   ✅ should parse negative exponent
-   ✅ should parse zero
-✅ RJSON.parse - Booleans
-   ✅ should parse true as T
-   ✅ should parse false as F
-✅ RJSON.parse - Null and Undefined
-   ✅ should parse explicit null as N
-   ✅ should parse undefined as U
-   ✅ should parse empty value as undefined
-✅ RJSON.parse - Mapped Arrays
-   ✅ should parse mapped array with true
-   ✅ should parse mapped array with false
-   ✅ should parse mapped array with number
-   ✅ should parse mapped array with 1
-✅ RJSON.parse - Complex Examples
-   ✅ should parse complex nested structure
-✅ RJSON.stringify - Basic Types
-   ✅ should stringify string
-   ✅ should stringify number
-   ✅ should stringify true
-   ✅ should stringify false
-   ✅ should stringify null
-   ✅ should stringify undefined
-✅ RJSON.stringify - Objects
-   ✅ should stringify simple object
-   ✅ should stringify object with multiple properties
-   ✅ should stringify nested objects
-✅ RJSON.stringify - Arrays
-   ✅ should stringify simple array
-   ✅ should stringify array with strings
-   ✅ should stringify array with mixed types
-   ✅ should stringify nested arrays
-✅ RJSON.stringify - Strings with quotes
-   ✅ should stringify string with single quotes using double quotes
-   ✅ should stringify string with double quotes using single quotes
-   ✅ should stringify string with backticks using single quotes
-✅ RJSON.stringify - Numbers
-   ✅ should stringify small numbers as standard notation
-   ✅ should stringify large numbers in shortest form
-   ✅ should stringify very small numbers in scientific notation
-   ✅ should stringify zero
-✅ RJSON.stringifyMappedArray
-   ✅ should stringify mapped array with true
-   ✅ should stringify mapped array with false
-   ✅ should stringify mapped array with number
-✅ RJSON.parse - Stringify roundtrip
-   ✅ should roundtrip simple object
-   ✅ should roundtrip array
-   ✅ should roundtrip complex structure
-✅ RJSON.rjson - Tagged template
-   ✅ should parse with tagged template
-✅ RJSON API object
-   ✅ RJSON.parse should work like parseRJSON
-   ✅ RJSON.stringify should work like stringifyRJSON
-   ✅ RJSON.stringifyMappedArray should work like stringifyRJSONMappedArray
-✅ Error handling
-   ✅ should throw on invalid object key
-   ✅ should throw on invalid array syntax
-   ✅ should throw on extra tokens at end
-   ✅ should throw on unmatched parentheses
-   ✅ should throw on invalid mapped array
-✅ Edge cases
-   ✅ should parse empty string value
-   ✅ should parse array with null and undefined values
-   ✅ should handle object with many properties
-   ✅ should parse very nested structure
-   ✅ should stringify and parse object with special identifier keys
-✅ RJSON.parse - Whitespace handling
-   ✅ should parse object with no whitespace
-   ✅ should parse empty string input as undefined
-   ✅ should parse object with spaces
-   ✅ should parse object with newlines
-   ✅ should parse object with carriage returns
-   ✅ should parse object with tabs
-   ✅ should parse array with mixed whitespace
-   ✅ should parse document with leading and trailing whitespace
-   ✅ should parse empty object with internal whitespace
-   ✅ should parse empty array with internal whitespace
-   ✅ should parse mapped array with whitespace around start and end tokens
-   ✅ should parse mapped array with inner whitespace
-   ✅ should parse multiple sequential spaces and newlines between values
-   ✅ should parse nested objects with excessive whitespace
-   ✅ should parse nested arrays with excessive whitespace
-   ✅ should parse whitespace around boolean and null tokens
-   ✅ should parse whitespace around string tokens
-   ✅ should preserve whitespace inside string tokens while ignoring it outside
-   ✅ should handle whitespace after object keys that are quoted
-   ✅ should handle whitespace in extremely complex mixed structures
-   ✅ should parse whitespace around numeric tokens
-   ✅ should parse whitespace around empty values (implicit nulls)
-   ✅ should parse array with empty values and whitespace
-   ✅ should parse whitespace-only keys when quoted
-   ✅ should parse mapped array with string value and whitespace
-   ✅ should parse mapped array with number value and whitespace
-   ✅ should parse deeply nested structures with whitespace at every level
-   ✅ should parse object with trailing comma and whitespace
-   ✅ should parse array with trailing comma and whitespace
-   ✅ should parse strings with multi-line whitespace content
-✅ RJSON.parse - Unicode and special characters
-   ✅ should parse unicode characters in strings
-   ✅ should parse japanese characters
-   ✅ should parse string with special symbols
-   ✅ should parse string with newline escape sequence
-   ✅ should parse string with backslash
-✅ RJSON.parse - Numbers edge cases
-   ✅ should parse very large numbers
-   ✅ should parse very small decimal numbers
-   ✅ should parse negative zero
-   ✅ should parse number with leading decimal point like .5
-   ✅ should parse scientific notation with positive exponent
-   ✅ should parse multiple negative numbers
-✅ RJSON.parse - String escape sequences
-   ✅ should parse escaped single quote
-   ✅ should parse string with double quotes inside single quotes
-   ✅ should parse backtick string with single quotes
-   ✅ should parse string with mixed quote types
-✅ RJSON.parse - Array edge cases
-   ✅ should parse empty array
-   ✅ should parse single element array
-   ✅ should parse array with only undefined
-   ✅ should parse deeply nested arrays
-   ✅ should parse array with all null values
-   ✅ should parse array with empty string values
-   ✅ should parse array with mixed empties
-✅ RJSON.parse - Object edge cases
-   ✅ should parse object with only empty value
-   ✅ should parse object with underscore in key
-   ✅ should parse object with numbers in key
-   ✅ should parse object with multiple dots in key
-   ✅ should parse object with quoted key containing spaces
-   ✅ should parse object with numeric string values
-   ✅ should parse deeply nested objects
-   ✅ should parse object with all falsy values
-✅ RJSON.parse - Mapped arrays extended
-   ✅ should parse mapped array with string value
-   ✅ should parse mapped array with negative number
-   ✅ should parse mapped array with single key
-   ✅ should parse mapped array with many keys
-✅ RJSON.stringify - Function coverage
-   ✅ stringifyRJSONKey with simple key
-   ✅ stringifyRJSONKey with spaces
-   ✅ stringifyRJSONKey with special characters
-   ✅ stringifyRJSONKey with empty string
-   ✅ stringifyRJSONKey starting with number
-   ✅ stringifyRJSONArray with empty array
-   ✅ stringifyRJSONArray with primitives
-   ✅ stringifyRJSONObject with empty object
-   ✅ stringifyRJSONObject with various types
-   ✅ stringifyRJSONText prefers single quotes
-   ✅ stringifyRJSONText uses double quotes when needed
-   ✅ stringifyRJSONText uses backticks for both quotes
-   ✅ stringifyRJSONNumber prefers standard notation
-   ✅ stringifyRJSONNumber uses exponent for very small
-   ✅ stringifyRJSONNumber with zero
-   ✅ stringifyRJSONBoolean with true
-   ✅ stringifyRJSONBoolean with false
-✅ RJSON.parse - Complex real-world examples
-   ✅ should parse API response structure
-   ✅ should parse query parameters structure
-   ✅ should parse permission matrix
-✅ RJSON.stringify - Complex real-world examples
-   ✅ should stringify large user object
-   ✅ should stringify filter query object
-   ✅ should stringify mixed data structure
-✅ RJSON roundtrip - Comprehensive
-   ✅ should roundtrip object with all data types
-   ✅ should roundtrip deeply nested structure
-   ✅ should roundtrip large array
-   ✅ should roundtrip object with many properties
-   ✅ should roundtrip with unicode characters
-✅ RJSON.rjson - Tagged template extended
-   ✅ should parse with tagged template and simple structure
-   ✅ should parse with tagged template and array
-   ✅ should work with multiple template values
-✅ RJSON API - Complete coverage
-   ✅ RJSON.parse handles all types
-   ✅ RJSON.stringify handles all types
-   ✅ RJSON.stringifyKey works for various key types
-   ✅ RJSON.stringifyObject creates valid objects
-   ✅ RJSON.stringifyMappedArray creates valid mapped arrays
-   ✅ RJSON.stringifyText handles quotes correctly
-   ✅ RJSON.stringifyNumber handles various numbers
-   ✅ RJSON.stringifyBoolean handles booleans
-✅ Error handling - Extended
-   ✅ should throw on completely invalid input
-   ✅ should throw on mismatched brackets
-   ✅ should throw on unterminated string
-   ✅ should throw on invalid key value separator
-   ✅ should throw on mismatched array brackets
-   ✅ should throw on mapped array missing close
-   ✅ should have detailed error messages with context
-✅ Performance - Size and complexity
-   ✅ should handle moderately large arrays
-   ✅ should handle objects with many nested levels
-   ✅ should handle mixed deeply nested structure
-   ✅ should handle string with very long content
-✅ Type preservation and identity
-   ✅ should preserve null as null not undefined
-   ✅ should preserve undefined as undefined
-   ✅ should preserve 0 as 0 not false
-   ✅ should preserve empty string as string
-   ✅ should preserve arrays as arrays
-   ✅ should preserve objects as objects
-✅ Quote and escape handling
-   ✅ should handle string with all quote types
-   ✅ should escape quotes in key when necessary
-   ✅ should handle backslashes in strings
-✅ RJSON.parse - Trailing commas
-   ✅ should ignore single trailing comma in array
-   ✅ should parse multiple trailing commas in array as nulls
-   ✅ should handle three trailing commas in array
-   ✅ should ignore single trailing comma in object
-   ✅ should ignore single trailing comma in mapped array
-   ✅ should handle multiple trailing commas in mapped array
-   ✅ should handle array with only one comma
-✅ RJSON.parse - Root level primitives
-   ✅ should parse root level boolean
-   ✅ should parse root level null and undefined
-   ✅ should parse root level string
-   ✅ should parse root level number
-✅ RJSON.parse - Complex Mapped Arrays
-   ✅ should parse mapped array with object value with escape char \
-   ✅ should parse mapped array with array value
-   ✅ should parse nested mapped arrays
-✅ RJSON.parse - Duplicate Keys and Prototype Pollution
-   ✅ should overwrite duplicate keys in objects
-   ✅ should overwrite duplicate keys in mapped arrays
-   ✅ should handle constructor key safely
-✅ RJSON.parse - Special Numbers
-   ✅ should parse NaN(X)
-   ✅ should parse Infinity(I)
-   ✅ should parse positive Infinity(+I)
-   ✅ should parse negative Infinity(-I)
-   ✅ should parse special numbers in arrays(X,I,+I,-I)
-✅ RJSON - Roundtrip escape character
-   ✅ should roundtrip single backslash
-   ✅ should roundtrip trailing backslash
-   ✅ should roundtrip leading backslash
-   ✅ should roundtrip many backslashes
-   ✅ should roundtrip all delimiters
-   ✅ should roundtrip all delimiters with escapes
-✅ RJSON - Roundtrip unicode tests
-   ✅ should roundtrip ethiopic
-   ✅ should roundtrip emoji
-   ✅ should roundtrip zwj emoji
-   ✅ should roundtrip mixed unicode
-✅ RJSON - Roundtrip big object
-   ✅ should roundtrip big object
-✅ RJSON - Roundtrip NaN, Infinity, -Infinity
-   ✅ should roundtrip NaN
-   ✅ should roundtrip Infinity
-   ✅ should roundtrip -Infinity
-   ✅ should roundtrip positive zero
-   ✅ should roundtrip negative zero
-✅ RJSON - Roundtrip sparse arrays _(,,N,)_
-   ✅ should preserve sparse semantics
-   ✅ should preserve trailing empties
-   ✅ should preserve leading empties
-✅ RJSON - Deep nesting
-   ✅ should parse 50 nested arrays
-   ✅ should parse 50 nested objects
-✅ RJSON - Invalid input
-   ✅ should reject unterminated string
-   ✅ should reject unterminated double string
-   ✅ should reject unterminated backtick string
-   ✅ should reject multiple root values
-   ✅ should reject object missing colon
-   ✅ should reject malformed exponent
-   ✅ should reject malformed exponent sign
+✅ RJSONParseError
+   ✅ is exported as a class
+   ✅ thrown errors are instanceof RJSONParseError
+   ✅ error exposes .source as the original input string
+   ✅ error exposes .index pointing at the bad character
+   ✅ error exposes .token as the bad character
+   ✅ error exposes .state as the parser state object
+   ✅ error message includes the input context
+✅ parseRJSON — root-level primitives
+   ✅ T → true
+   ✅ F → false
+   ✅ N → null
+   ✅ U → undefined
+   ✅ X → NaN
+   ✅ I → +Infinity
+   ✅ +I → +Infinity
+   ✅ -I → -Infinity
+   ✅ 42 → number
+   ✅ -3.14 → number
+   ✅ 1e5 → number
+   ✅ 'hello' → string
+   ✅ "hello" → string
+   ✅ `hello` → string
+   ✅ empty string input → undefined
+   ✅ whitespace-only input throws
+   ✅ leading/trailing whitespace around a value is accepted
+   ✅ extra tokens after a valid value throw
+✅ parseRJSON — objects
+   ✅ empty object
+   ✅ empty object with internal whitespace
+   ✅ single key
+   ✅ multiple keys
+   ✅ keys: bare identifiers starting with letter
+   ✅ keys: bare identifiers starting with underscore
+   ✅ keys: only underscore
+   ✅ keys: containing digit (not as first char)
+   ✅ keys: dot-notation
+   ✅ keys: multi-dot
+   ✅ keys: quoted with single quotes
+   ✅ keys: quoted with double quotes
+   ✅ keys: quoted with backticks
+   ✅ keys: quoted key containing spaces is preserved inside quotes
+   ✅ empty value → undefined
+   ✅ trailing comma is ignored (no phantom key)
+   ✅ nested objects
+   ✅ object with all falsy values
+   ✅ duplicate keys: last value wins
+   ✅ whitespace around separator colon
+   ✅ mixed whitespace (newlines, tabs, CR)
+   ✅ deeply nested (5 levels)
+   ✅ many keys
+✅ parseRJSON — object error cases
+   ✅ missing closing paren throws
+   ✅ wrong closing bracket throws
+   ✅ = instead of : throws
+   ✅ key starting with digit (unquoted) throws
+   ✅ key starting with dot (unquoted) throws
+   ✅ double colon key throws
+   ✅ space in bare key throws
+✅ parseRJSON — arrays
+   ✅ empty array
+   ✅ empty array with whitespace
+   ✅ single element
+   ✅ multiple elements
+   ✅ mixed types
+   ✅ nested arrays
+   ✅ deeply nested (4 levels)
+   ✅ trailing comma is ignored
+   ✅ double trailing comma adds one undefined
+   ✅ leading comma → undefined first element
+   ✅ single comma → one undefined
+   ✅ double comma → two undefineds
+   ✅ explicit null elements
+   ✅ explicit undefined elements
+   ✅ empty string elements
+   ✅ mixed empties and values
+   ✅ all special numbers
+   ✅ whitespace between elements
+✅ parseRJSON — array error cases
+   ✅ missing closing _) throws
+   ✅ opening _( without closing throws
+   ✅ ( instead of _( throws for array (key starting with digit)
+   ✅ mismatched brackets _(1,2,3) throws
+✅ parseRJSON — strings
+   ✅ single-quoted
+   ✅ double-quoted
+   ✅ backtick-quoted
+   ✅ empty string
+   ✅ empty double-quoted
+   ✅ empty backtick
+   ✅ escaped delimiter (single quote)
+   ✅ escaped backslash
+   ✅ double-quote inside single-quoted string (no escape needed)
+   ✅ single-quote inside double-quoted string (no escape needed)
+   ✅ unicode emoji
+   ✅ ethiopic script
+   ✅ null byte and control characters are preserved verbatim
+   ✅ unterminated single-quote string throws
+   ✅ unterminated double-quote string throws
+   ✅ unterminated backtick string throws
+✅ parseRJSON — numbers
+   ✅ integer
+   ✅ negative integer
+   ✅ positive sign
+   ✅ decimal
+   ✅ leading decimal point (.5)
+   ✅ zero
+   ✅ negative zero
+   ✅ scientific notation lower e
+   ✅ scientific notation upper E
+   ✅ negative exponent
+   ✅ positive exponent with + sign
+   ✅ very large integer
+   ✅ double decimal point throws
+   ✅ double exponent throws
+   ✅ incomplete exponent (1e) throws
+   ✅ incomplete exponent (1e+) throws
+   ✅ sign in middle of integer throws
+✅ parseRJSON — mapped arrays
+   ✅ boolean true value
+   ✅ boolean false value
+   ✅ numeric value 0
+   ✅ numeric value 1
+   ✅ negative numeric value
+   ✅ string value
+   ✅ null value (N)
+   ✅ undefined value (U)
+   ✅ object value (escaped with backslash)
+   ✅ array value
+   ✅ nested mapped-array as value
+   ✅ single key
+   ✅ empty key list → empty object
+   ✅ many keys
+   ✅ duplicate keys: last write wins
+   ✅ whitespace around value and keys
+   ✅ whitespace with newlines inside
+   ✅ trailing comma inside keys list (empty key appended)
+   ✅ missing closing ~ throws
+   ✅ unterminated mapped array throws
+✅ parseRJSON — initialState options
+   ✅ forbidTextKeys: quoted key throws
+   ✅ forbidTextKeys: bare key still works
+   ✅ forbidEmptyKeys: empty key throws
+   ✅ forbidEmptyKeys: non-empty key still works
+   ✅ start/end options restrict parsing to a substring
+✅ parseRJSON — complex structures
+   ✅ user profile
+   ✅ permission matrix
+   ✅ API response with nested arrays and objects
+   ✅ filter query with nested ranges
+   ✅ heavily whitespaced complex structure
+✅ parseRJSON — prototype-pollution safety
+   ✅ __proto__ key in object does not pollute Object prototype
+   ✅ constructor key in object is stored safely
+   ✅ __proto__ key in mapped array does not pollute prototype
+✅ stringifyRJSON — basic types
+   ✅ string → single-quoted
+   ✅ integer
+   ✅ float
+   ✅ true → T
+   ✅ false → F
+   ✅ null → N
+   ✅ undefined → U
+   ✅ NaN → X
+   ✅ +Infinity → I
+   ✅ -Infinity → -I
+   ✅ -0 → -0
+   ✅ +0 → 0
+   ✅ bigint falls back to stringified text
+   ✅ symbol falls back to stringified text
+✅ stringifyRJSONText — delimiter selection
+   ✅ empty string → ''
+   ✅ plain string → single quotes
+   ✅ string with single quote → double quotes
+   ✅ string with double quote → single quotes
+   ✅ string with backtick → single quotes
+   ✅ string with single and double quotes → backtick
+   ✅ string with all three delimiters → escapes the least-frequent one
+   ✅ backslash is doubled
+   ✅ multiple backslashes roundtrip
+   ✅ unicode is preserved as-is
+✅ stringifyRJSONNumber
+   ✅ NaN → X
+   ✅ +Infinity → I
+   ✅ -Infinity → -I
+   ✅ +0 → 0
+   ✅ -0 → -0
+   ✅ integer
+   ✅ float
+   ✅ negative
+   ✅ large number uses shorter of decimal or exponential
+   ✅ very small number uses exponential
+   ✅ 1e+20 representation is correct
+✅ stringifyRJSONBoolean
+   ✅ true → T
+   ✅ false → F
+✅ stringifyRJSONKey
+   ✅ empty string → empty string
+   ✅ simple identifier
+   ✅ identifier with underscore
+   ✅ identifier with dot
+   ✅ identifier with digit (not first)
+   ✅ starts with digit → quoted
+   ✅ contains space → quoted
+   ✅ contains hyphen → quoted
+   ✅ contains @ → quoted
+   ✅ quoted key is parseable back
+✅ stringifyRJSONObject
+   ✅ empty object → ()
+   ✅ single property
+   ✅ multiple properties with various types
+   ✅ result is valid RJSON
+✅ stringifyRJSONArray
+   ✅ empty array → _()_
+   ✅ single number element
+   ✅ multiple elements
+   ✅ [undefined] → _(,)_
+   ✅ [undefined, undefined] → _(,,)_
+   ✅ [1, undefined] → _(1,,)_
+   ✅ [1, undefined, 2] → _(1,,2)_
+   ✅ result is valid RJSON
+✅ stringifyRJSONMappedArray
+   ✅ boolean true
+   ✅ boolean false
+   ✅ number
+   ✅ string value
+   ✅ object value gets escape prefix
+   ✅ array value (no escape needed)
+   ✅ null value → ~\N(a)~ (null is typeof object, gets escape prefix)
+   ✅ null mapped array result is valid RJSON
+   ✅ undefined value → ~U(...)~
+   ✅ result is valid RJSON
+   ✅ object value result is valid RJSON
+✅ rjson tagged template
+   ✅ basic usage
+   ✅ array literal
+   ✅ interpolated number value
+   ✅ interpolated string value (safe when no RJSON special chars)
+   ✅ interpolated boolean
+   ✅ CAUTION: interpolating a string with apostrophes causes parse error
+✅ RJSON namespace object
+   ✅ RJSON.parse delegates to parseRJSON
+   ✅ RJSON.stringify delegates to stringifyRJSON
+   ✅ RJSON.stringifyKey delegates to stringifyRJSONKey
+   ✅ RJSON.stringifyObject delegates
+   ✅ RJSON.stringifyMappedArray delegates
+   ✅ RJSON.stringifyText delegates
+   ✅ RJSON.stringifyNumber delegates
+   ✅ RJSON.stringifyBoolean delegates
+✅ roundtrip — primitive matrix
+   ✅ true
+   ✅ false
+   ✅ null
+   ✅ undefined
+   ✅ 0
+   ✅ 42
+   ✅ -1
+   ✅ 3.14
+   ✅ 1e-10
+   ✅ -0 (sign preserved)
+   ✅ empty string
+   ✅ simple string
+   ✅ string with single quote
+   ✅ string with double quote
+   ✅ string with all three quote types
+   ✅ backslash
+   ✅ double backslash
+   ✅ trailing backslash
+   ✅ emoji
+   ✅ ZWJ emoji
+   ✅ ethiopic
+   ✅ mixed unicode
+   ✅ NaN → NaN
+   ✅ +Infinity → +Infinity
+   ✅ -Infinity → -Infinity
+✅ roundtrip — complex structures
+   ✅ nested object
+   ✅ array of objects
+   ✅ object with all types
+   ✅ sparse array (undefined holes)
+   ✅ array with only undefineds
+   ✅ large array (1000 elements)
+   ✅ object with 50 properties
+   ✅ deeply nested (20 levels of objects)
+   ✅ deeply nested (50 levels of arrays)
+   ✅ unicode in keys and values
+   ✅ special-char keys roundtrip via quoting
+   ✅ full big object with IEEE 754 specials
+   ✅ string with 10 000 characters
+✅ whitespace — exhaustive coverage
+   ✅ object: spaces around all tokens
+   ✅ object: tabs
+   ✅ object: newlines
+   ✅ object: carriage returns
+   ✅ array: mixed whitespace between elements
+   ✅ mapped array: whitespace around value token
+   ✅ mapped array: newlines everywhere
+   ✅ whitespace around booleans and null
+   ✅ whitespace around number token
+   ✅ whitespace around string token
+   ✅ whitespace INSIDE string is preserved
+   ✅ leading/trailing document whitespace
+   ✅ nested objects with whitespace at every level
+   ✅ nested arrays with whitespace
+   ✅ deeply nested with whitespace
+   ✅ trailing comma with whitespace in object
+   ✅ trailing comma with whitespace in array
+✅ trailing-comma semantics
+   ✅ array: single trailing comma → ignored
+   ✅ array: double trailing comma → one extra undefined
+   ✅ array: triple trailing comma → two extra undefineds
+   ✅ object: single trailing comma → ignored
+   ✅ mapped array: single trailing comma → ignored
+   ✅ array: only one comma → [undefined]
+   ✅ array: two commas → [undefined, undefined]
+✅ type identity
+   ✅ null is null, not undefined
+   ✅ undefined is undefined, not null
+   ✅ 0 is 0, not false
+   ✅ empty string is '', not null or undefined
+   ✅ arrays are arrays
+   ✅ objects are plain objects, not arrays
+   ✅ N inside array is null
+   ✅ empty slot inside array is undefined
 ```

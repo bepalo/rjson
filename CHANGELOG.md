@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-08-04
+
+### Added
+
+- **Parser Configuration**: Added optional parser state configuration (`forbidTextKeys`, `forbidEmptyKeys`, custom parsing bounds) for stricter parsing and advanced integrations.
+- **Improved Numeric Validation**: Parser now detects malformed numeric literals such as invalid exponents (`1e`, `1e+`), repeated decimal points, repeated exponent markers, and misplaced signs with descriptive parse errors.
+
+### Changed
+
+- **Number Serialization**: Simplified number serialization by consistently using JavaScript's native `Number.prototype.toString()` representation while preserving support for `-0`, `NaN`, and infinities.
+- **Documentation**: Expanded API documentation and examples across parser, serializer, tagged template, and helper utilities.
+
+### Fixed
+
+- **Mapped Array Escaping**: Object values in mapped arrays are now correctly escaped during serialization, preventing ambiguity with the mapped-array syntax.
+- **String Parsing**: Improved handling of escaped delimiters and escape sequences when parsing quoted strings.
+- **Error Reporting**: Parser now reports more specific syntax errors for invalid object keys, separators, numeric values, mapped arrays, arrays, and objects.
+- **Object Parsing**: Fixed empty object parsing edge cases and improved validation of object delimiters.
+
 ## [2.1.11] - 2026-06-05
 
 ### Added

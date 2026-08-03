@@ -1,3 +1,10 @@
+/**
+ * @bepalo/rjson
+ * A compact, URL-friendly serialization format that is smaller than JSON while remaining human-readable and fast to parse.
+ *
+ * @author Natnael Eshetu
+ *
+ */
 export declare class RJSONParseError extends Error {
     source: string;
     state: ParseRJSONState;
@@ -35,7 +42,7 @@ export /**
  * // → [1, 2, 3]
  *
  * @example
- * parseRJSON('(name:'John',age:30)');
+ * parseRJSON('(name:"John",age:30)');
  * // → { name: "John", age: 30 }
  *
  * @example
@@ -63,7 +70,7 @@ export declare function rjson(strings: TemplateStringsArray, ...values: unknown[
 /**
  * Serializes a string into an RJSON key format. Adds quotes if needed.
  *
- * @param data - The string to serialize.
+ * @param key - The string to serialize.
  * @returns RJSON string representing the key.
  *
  * @example
@@ -173,7 +180,7 @@ export declare const stringifyRJSONBoolean: (data: boolean) => string;
  *   Number: 0 | -123 | 3.1415 | 2.8e+100
  *   Boolean: T | F
  *   Undefined: U
- *   Null: N | <empty>
+ *   Null: N
  *   NaN: X
  *   Infinity: I
  *  -Infinity: -I

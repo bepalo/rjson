@@ -70,6 +70,7 @@ Output:
   - [Stringify arrays](#stringify-arrays)
   - [Stringify mapped-arrays](#stringify-mapped-arrays)
   - [Tagged Template Helper](#tagged-template-helper)
+- [🔧 Performance](#-performance)
 - [📚 Syntax Overview](#-syntax-overview)
 - [📚 Core Types](#-core-types)
   - [Objects](#objects)
@@ -116,6 +117,15 @@ pnpm add @bepalo/rjson
 
 ```ts
 import { RJSON } from "jsr:@bepalo/rjson";
+```
+
+---
+
+You can also benchmark using these scripts.
+
+```sh
+pnpm run benchmark:node
+bun run benchmark:bun
 ```
 
 ## 📦 Quick Start
@@ -217,6 +227,62 @@ Output:
   active: true,
 }
 ```
+
+## 🔧 Performance
+
+### Operations Benchmark
+
+| Operation                 | RJSON          | JSON           | RJSON vs JSON   |
+| ------------------------- | -------------- | -------------- | --------------- |
+| Stringify (mixed data)    | 14,466 ops/sec | 13,440 ops/sec | 1.08x faster ✅ |
+| Parse (mixed data)        | 4,835 ops/sec  | 14,093 ops/sec | 2.91x slower    |
+| Stringify (numbers)       | 3,670 ops/sec  | 2,898 ops/sec  | 1.27x faster ✅ |
+| Parse (numbers)           | 1,457 ops/sec  | 6,736 ops/sec  | 4.63x slower    |
+| Stringify (strings)       | 4,544 ops/sec  | 10,706 ops/sec | 2.35x slower    |
+| Parse (strings)           | 4,294 ops/sec  | 10,125 ops/sec | 2.36x slower    |
+| Stringify (nested)        | 25,089 ops/sec | 29,571 ops/sec | 1.18x slower    |
+| Parse (nested)            | 7,727 ops/sec  | 19,597 ops/sec | 2.53x slower    |
+| Stringify (large dataset) | 484 ops/sec    | 536 ops/sec    | 1.07x slower    |
+| Parse (large dataset)     | 239 ops/sec    | 673 ops/sec    | 2.80x slower    |
+
+### Size Comparison
+
+| Dataset                    | RJSON Size | JSON Size | Compression |
+| -------------------------- | ---------- | --------- | ----------- |
+| Mixed (100 records)        | 8,318 B    | 9,666 B   | -13.9% ✅   |
+| Numbers (500 values)       | 33,667 B   | 33,592 B  | +0.2%       |
+| Strings (100 records)      | 21,363 B   | 22,361 B  | -4.5% ✅    |
+| Nested (depth 4)           | 4,305 B    | 5,029 B   | -14.4% ✅   |
+| Large mixed (2000 records) | 175,110 B  | 202,108 B | -13.4% ✅   |
+
+### Summary
+
+| Aspect               | RJSON                                 | JSON                                  |
+| -------------------- | ------------------------------------- | ------------------------------------- |
+| **Implementation**   | Pure JavaScript                       | Native C++                            |
+| **Payload Size**     | ✅ 4-14% smaller                      | ❌ Larger                             |
+| **Stringify Speed**  | ✅ Up to 1.27x faster (mixed/numeric) | ❌ 1.07-3.19x faster (strings/nested) |
+| **Parse Speed**      | ❌ 2.5-5.95x slower                   | ✅ Significantly faster               |
+| **Non-JSON Support** | ✅ NaN, Infinity, undefined           | ❌ Not supported                      |
+| **Key Format**       | ✅ Unquoted by default                | ❌ Always quoted                      |
+| **Memory Usage**     | ✅ Smaller strings                    | ❌ Larger strings                     |
+
+![benchmark](./assets/benchmark.png)
+
+### Key Takeaways
+
+#### ✅ Strengths
+
+- Better compression: RJSON produces 4-14% smaller payloads for typical data
+- Faster stringification for mixed and numeric data (up to 1.27x faster)
+- Supports non-JSON values: NaN, Infinity, -Infinity, undefined
+- More compact syntax: No quotes around object keys by default
+
+#### ⚠️ Trade-offs
+
+- Parse is 2.5-5x slower than JSON.parse (pure JS vs native C++)
+- String-heavy data is slower to stringify (2.35x slower)
+- Larger datasets show the performance gap more clearly
 
 ## 📚 Syntax Overview
 
