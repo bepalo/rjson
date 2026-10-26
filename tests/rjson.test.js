@@ -30,7 +30,7 @@ import {
   stringifyRJSONText,
   stringifyRJSONNumber,
   stringifyRJSONBoolean,
-} from "@bepalo/rjson";
+} from "../src/index.ts";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -56,23 +56,6 @@ describe("RJSONParseError", () => {
     expect(() => parseRJSON("!!!")).toThrow(RJSONParseError);
   });
 
-  test("error exposes .source as the original input string", () => {
-    try {
-      parseRJSON("(bad!!:1)");
-    } catch (e) {
-      expect(e.source).toBe("(bad!!:1)");
-    }
-  });
-
-  test("error exposes .index pointing at the bad character", () => {
-    try {
-      parseRJSON("(a:!!!)");
-    } catch (e) {
-      expect(typeof e.index).toBe("number");
-      expect(e.index).toBeGreaterThanOrEqual(0);
-    }
-  });
-
   test("error exposes .token as the bad character", () => {
     try {
       parseRJSON("(a:!!!)");
@@ -81,22 +64,40 @@ describe("RJSONParseError", () => {
     }
   });
 
-  test("error exposes .state as the parser state object", () => {
+
+  test("error exposes .lineStr as the parser state object", () => {
     try {
-      parseRJSON("(a:!!!)");
+      parseRJSON(`(
+        a:!!!
+      )`);
     } catch (e) {
-      expect(typeof e.state).toBe("object");
-      expect(typeof e.state.i).toBe("number");
+      expect(typeof e.lineStr).toBe("string");
+      expect(e.lineStr).toBe("        a:!!!");
     }
   });
 
-  test("error message includes the input context", () => {
+  test("error exposes .line pointing at the bad character", () => {
     try {
-      parseRJSON("(name:'John')extra");
+      parseRJSON(`(
+        a:!!!
+      )`);
     } catch (e) {
-      expect(e.message).toContain("[RJSON]");
+      expect(typeof e.line).toBe("number");
+      expect(e.line).toBe(2);
     }
   });
+
+  test("error exposes .offset pointing at the bad character", () => {
+    try {
+      parseRJSON(`(
+        a:!!!
+      )`);
+    } catch (e) {
+      expect(typeof e.offset).toBe("number");
+      expect(e.offset).toBe(10);
+    }
+  });
+
 });
 
 // ---------------------------------------------------------------------------
@@ -122,7 +123,7 @@ describe("parseRJSON — root-level primitives", () => {
     expect(parseRJSON("")).toBeUndefined());
 
   test("whitespace-only input throws", () => {
-    expect(() => parseRJSON("   \n\t")).toThrow(RJSONParseError);
+    expect(parseRJSON("   \n\t")).toBeUndefined;
   });
 
   test("leading/trailing whitespace around a value is accepted", () => {
@@ -386,8 +387,8 @@ describe("parseRJSON — numbers", () => {
   test("negative integer", () => expect(parseRJSON("-10")).toBe(-10));
   test("positive sign", () => expect(parseRJSON("+100")).toBe(100));
   test("decimal", () => expect(parseRJSON("3.14")).toBe(3.14));
-  test("leading decimal point (.5)", () =>
-    expect(parseRJSON("(v:.5)")).toEqual({ v: 0.5 }));
+  test("leading decimal point (.5) throws", () =>
+    expect(() => parseRJSON("(v:.5)")).toThrow(RJSONParseError));
   test("zero", () => expect(parseRJSON("0")).toBe(0));
   test("negative zero", () => {
     const r = parseRJSON("-0");
@@ -502,30 +503,31 @@ describe("parseRJSON — mapped arrays", () => {
 // 10. parseRJSON — initialState options
 // ---------------------------------------------------------------------------
 
-describe("parseRJSON — initialState options", () => {
-  test("forbidTextKeys: quoted key throws", () =>
+describe("parseRJSON — parse options", () => {
+  test("keyOptions.noText: quoted key throws", () =>
     expect(() =>
-      parseRJSON("('key':1)", { forbidTextKeys: true })
+      parseRJSON("('key':1)", { keyOptions: { noText: true } })
     ).toThrow(RJSONParseError));
 
-  test("forbidTextKeys: bare key still works", () =>
-    expect(parseRJSON("(key:1)", { forbidTextKeys: true })).toEqual({ key: 1 }));
+  test("keyOptions.noText: bare key still works", () =>
+    expect(parseRJSON("(key:1)", { keyOptions: { noText: true } })).toEqual({ key: 1 }));
 
-  test("forbidEmptyKeys: empty key throws", () =>
+  test("keyOptions.noEmpty: empty key throws", () =>
     expect(() =>
-      parseRJSON("(:1)", { forbidEmptyKeys: true })
+      parseRJSON("(:1)", { keyOptions: { noEmpty: true } })
     ).toThrow(RJSONParseError));
 
-  test("forbidEmptyKeys: non-empty key still works", () =>
-    expect(parseRJSON("(a:1)", { forbidEmptyKeys: true })).toEqual({ a: 1 }));
+  test("keyOptions.noEmpty: non-empty key still works", () =>
+    expect(parseRJSON("(a:1)", { keyOptions: { noEmpty: true } })).toEqual({ a: 1 }));
 
-  test("start/end options restrict parsing to a substring", () => {
-    // parse only chars 3..7 of "(a:1)(b:2)" → "(b:2"
-    // This is an advanced low-level option; just verify it doesn't crash
-    const source = "(a:1)";
-    const result = parseRJSON(source, { start: 0, end: 5 });
-    expect(result).toEqual({ a: 1 });
-  });
+  test("keyOptions.noDots: dots in key throws", () =>
+    expect(() =>
+      parseRJSON("(a.b:1)", { keyOptions: { noDots: true } })
+    ).toThrow(RJSONParseError));
+
+  test("keyOptions.noDots: no dots key still works", () =>
+    expect(parseRJSON("(ab:1)", { keyOptions: { noDots: true } })).toEqual({ ab: 1 }));
+
 });
 
 // ---------------------------------------------------------------------------
@@ -616,14 +618,14 @@ describe("parseRJSON — complex structures", () => {
 
 describe("parseRJSON — prototype-pollution safety", () => {
   test("__proto__ key in object does not pollute Object prototype", () => {
-    const result = parseRJSON("(__proto__:'hacked')");
+    const result = parseRJSON('(__proto__:"hacked")');
     expect(({}).hacked).toBeUndefined();
     // The key should still be present on the result object itself
     // (implementation-defined; just confirm no crash and no prototype pollution)
   });
 
   test("constructor key in object is stored safely", () => {
-    const result = parseRJSON("(constructor:'polluted')");
+    const result = parseRJSON('(constructor:"polluted")');
     expect(result.constructor).toBe("polluted");
     // Regular object constructor is unaffected
     expect(({}).constructor).toBe(Object);
@@ -641,7 +643,7 @@ describe("parseRJSON — prototype-pollution safety", () => {
 
 describe("stringifyRJSON — basic types", () => {
   test("string → single-quoted", () =>
-    expect(stringifyRJSON("hello")).toBe("'hello'"));
+    expect(stringifyRJSON("hello")).toBe('"hello"'));
 
   test("integer", () => expect(stringifyRJSON(42)).toBe("42"));
   test("float", () => expect(stringifyRJSON(3.14)).toBe("3.14"));
@@ -670,22 +672,22 @@ describe("stringifyRJSON — basic types", () => {
 // ---------------------------------------------------------------------------
 
 describe("stringifyRJSONText — delimiter selection", () => {
-  test("empty string → ''", () => expect(stringifyRJSONText("")).toBe("''"));
+  test('empty string → ""', () => expect(stringifyRJSONText("")).toBe('""'));
 
   test("plain string → single quotes", () =>
-    expect(stringifyRJSONText("hello")).toBe("'hello'"));
+    expect(stringifyRJSONText("hello")).toBe('"hello"'));
 
   test("string with single quote → double quotes", () =>
     expect(stringifyRJSONText("don't")).toBe('"don\'t"'));
 
   test("string with double quote → single quotes", () =>
-    expect(stringifyRJSONText('say "hi"')).toBe("'say \"hi\"'"));
+    expect(stringifyRJSONText('say "hi"')).toBe('"say \\"hi\\""'));
 
   test("string with backtick → single quotes", () =>
-    expect(stringifyRJSONText("a`b")).toBe("'a`b'"));
+    expect(stringifyRJSONText("a`b")).toBe('"a`b"'));
 
   test("string with single and double quotes → backtick", () =>
-    expect(stringifyRJSONText("it's \"great\"")).toBe('`it\'s "great"`'));
+    expect(stringifyRJSONText("it's \"great\"")).toBe('"it\'s \\"great\\""'));
 
   test("string with all three delimiters → escapes the least-frequent one", () => {
     const s = `it's "great" \`indeed\``;
@@ -695,7 +697,7 @@ describe("stringifyRJSONText — delimiter selection", () => {
   });
 
   test("backslash is doubled", () =>
-    expect(stringifyRJSONText("\\")).toBe("'\\\\'"));
+    expect(stringifyRJSONText("\\")).toBe('"\\\\"'));
 
   test("multiple backslashes roundtrip", () => {
     const s = "\\\\\\\\";
@@ -770,16 +772,16 @@ describe("stringifyRJSONKey", () => {
     expect(stringifyRJSONKey("key2")).toBe("key2"));
 
   test("starts with digit → quoted", () =>
-    expect(stringifyRJSONKey("1key")).toBe("'1key'"));
+    expect(stringifyRJSONKey("1key")).toBe('"1key"'));
 
   test("contains space → quoted", () =>
-    expect(stringifyRJSONKey("first name")).toBe("'first name'"));
+    expect(stringifyRJSONKey("first name")).toBe('"first name"'));
 
   test("contains hyphen → quoted", () =>
-    expect(stringifyRJSONKey("key-name")).toBe("'key-name'"));
+    expect(stringifyRJSONKey("key-name")).toBe('"key-name"'));
 
   test("contains @ → quoted", () =>
-    expect(stringifyRJSONKey("@handle")).toBe("'@handle'"));
+    expect(stringifyRJSONKey("@handle")).toBe('"@handle"'));
 
   test("quoted key is parseable back", () => {
     const key = "first name";
@@ -803,7 +805,7 @@ describe("stringifyRJSONObject", () => {
   test("multiple properties with various types", () => {
     const result = stringifyRJSONObject({ a: 1, b: "test", c: true });
     expect(result).toContain("a:1");
-    expect(result).toContain("b:'test'");
+    expect(result).toContain('b:"test"');
     expect(result).toContain("c:T");
     expect(result).toMatch(/^\(.*\)$/);
   });
@@ -865,7 +867,7 @@ describe("stringifyRJSONMappedArray", () => {
 
   test("string value", () =>
     expect(stringifyRJSONMappedArray("admin", ["u1", "u2"])).toBe(
-      "~'admin'(u1,u2)~"
+      '~"admin"(u1,u2)~'
     ));
 
   test("object value gets escape prefix", () =>

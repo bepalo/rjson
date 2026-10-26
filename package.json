@@ -1,6 +1,6 @@
 {
   "name": "@bepalo/rjson",
-  "version": "2.2.12",
+  "version": "3.3.13",
   "description": "A compact, URL-friendly serialization format that is smaller than JSON while remaining human-readable and fast to parse.",
   "author": "Natnael Eshetu",
   "license": "MIT",
@@ -15,11 +15,30 @@
       "import": "./dist/index.js",
       "require": "./dist/cjs/index.js"
     },
-    "./src": {
-      "import": "./src/index.ts"
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js",
+      "require": "./dist/cjs/types.js"
     },
-    "./src/*": {
-      "import": "./src/*"
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.js",
+      "require": "./dist/cjs/utils.js"
+    },
+    "./base": {
+      "types": "./dist/base.d.ts",
+      "import": "./dist/base.js",
+      "require": "./dist/cjs/base.js"
+    },
+    "./typed": {
+      "types": "./dist/typed.d.ts",
+      "import": "./dist/typed.js",
+      "require": "./dist/cjs/typed.js"
+    },
+    "./typed-json": {
+      "types": "./dist/typed-json.d.ts",
+      "import": "./dist/typed-json.js",
+      "require": "./dist/cjs/typed-json.js"
     }
   },
   "main": "./dist/cjs/index.js",
@@ -27,7 +46,6 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist/",
-    "src/",
     "LICENSE",
     "README.md"
   ],
