@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="bun test" tests="582" assertions="668" failures="0" skipped="0" time="0.070294683">
+  <testsuite name="tests/rjson.test.js" file="tests/rjson.test.js" tests="297" assertions="340" failures="0" skipped="0" time="0.034299972" hostname="gift-of-god">
+    <testsuite name="RJSONParseError" file="tests/rjson.test.js" line="50" tests="6" assertions="9" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="is exported as a class" classname="RJSONParseError" time="0.000051" file="tests/rjson.test.js" line="51" assertions="1" />
+      <testcase name="thrown errors are instanceof RJSONParseError" classname="RJSONParseError" time="0.000632" file="tests/rjson.test.js" line="55" assertions="1" />
+      <testcase name="error exposes .token as the bad character" classname="RJSONParseError" time="0.000575" file="tests/rjson.test.js" line="59" assertions="1" />
+      <testcase name="error exposes .lineStr as the parser state object" classname="RJSONParseError" time="0.000095" file="tests/rjson.test.js" line="68" assertions="2" />
+      <testcase name="error exposes .line pointing at the bad character" classname="RJSONParseError" time="0.000091" file="tests/rjson.test.js" line="79" assertions="2" />
+      <testcase name="error exposes .offset pointing at the bad character" classname="RJSONParseError" time="0.000228" file="tests/rjson.test.js" line="90" assertions="2" />
+    </testsuite>
+    <testsuite name="parseRJSON — root-level primitives" file="tests/rjson.test.js" line="107" tests="18" assertions="20" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="T → true" classname="parseRJSON — root-level primitives" time="0.000037" file="tests/rjson.test.js" line="108" assertions="1" />
+      <testcase name="F → false" classname="parseRJSON — root-level primitives" time="0.000021" file="tests/rjson.test.js" line="109" assertions="1" />
+      <testcase name="N → null" classname="parseRJSON — root-level primitives" time="0.000027" file="tests/rjson.test.js" line="110" assertions="1" />
+      <testcase name="U → undefined" classname="parseRJSON — root-level primitives" time="0.000022" file="tests/rjson.test.js" line="111" assertions="1" />
+      <testcase name="X → NaN" classname="parseRJSON — root-level primitives" time="0.000032" file="tests/rjson.test.js" line="112" assertions="1" />
+      <testcase name="I → +Infinity" classname="parseRJSON — root-level primitives" time="0.000018" file="tests/rjson.test.js" line="113" assertions="1" />
+      <testcase name="+I → +Infinity" classname="parseRJSON — root-level primitives" time="0.000289" file="tests/rjson.test.js" line="114" assertions="1" />
+      <testcase name="-I → -Infinity" classname="parseRJSON — root-level primitives" time="0.000069" file="tests/rjson.test.js" line="115" assertions="1" />
+      <testcase name="42 → number" classname="parseRJSON — root-level primitives" time="0.000034" file="tests/rjson.test.js" line="116" assertions="1" />
+      <testcase name="-3.14 → number" classname="parseRJSON — root-level primitives" time="0.000021" file="tests/rjson.test.js" line="117" assertions="1" />
+      <testcase name="1e5 → number" classname="parseRJSON — root-level primitives" time="0.000018" file="tests/rjson.test.js" line="118" assertions="1" />
+      <testcase name="&apos;hello&apos; → string" classname="parseRJSON — root-level primitives" time="0.000141" file="tests/rjson.test.js" line="119" assertions="1" />
+      <testcase name="&quot;hello&quot; → string" classname="parseRJSON — root-level primitives" time="0.000038" file="tests/rjson.test.js" line="120" assertions="1" />
+      <testcase name="`hello` → string" classname="parseRJSON — root-level primitives" time="0.00003" file="tests/rjson.test.js" line="121" assertions="1" />
+      <testcase name="empty string input → undefined" classname="parseRJSON — root-level primitives" time="0.000013" file="tests/rjson.test.js" line="122" assertions="1" />
+      <testcase name="whitespace-only input throws" classname="parseRJSON — root-level primitives" time="0.000023" file="tests/rjson.test.js" line="125" assertions="0" />
+      <testcase name="leading/trailing whitespace around a value is accepted" classname="parseRJSON — root-level primitives" time="0.000049" file="tests/rjson.test.js" line="129" assertions="3" />
+      <testcase name="extra tokens after a valid value throw" classname="parseRJSON — root-level primitives" time="0.00011" file="tests/rjson.test.js" line="135" assertions="2" />
+    </testsuite>
+    <testsuite name="parseRJSON — objects" file="tests/rjson.test.js" line="145" tests="23" assertions="24" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty object" classname="parseRJSON — objects" time="0.000028" file="tests/rjson.test.js" line="146" assertions="1" />
+      <testcase name="empty object with internal whitespace" classname="parseRJSON — objects" time="0.000026" file="tests/rjson.test.js" line="147" assertions="1" />
+      <testcase name="single key" classname="parseRJSON — objects" time="0.000036" file="tests/rjson.test.js" line="150" assertions="1" />
+      <testcase name="multiple keys" classname="parseRJSON — objects" time="0.00006" file="tests/rjson.test.js" line="153" assertions="1" />
+      <testcase name="keys: bare identifiers starting with letter" classname="parseRJSON — objects" time="0.000061" file="tests/rjson.test.js" line="156" assertions="1" />
+      <testcase name="keys: bare identifiers starting with underscore" classname="parseRJSON — objects" time="0.000032" file="tests/rjson.test.js" line="159" assertions="1" />
+      <testcase name="keys: only underscore" classname="parseRJSON — objects" time="0.000023" file="tests/rjson.test.js" line="162" assertions="1" />
+      <testcase name="keys: containing digit (not as first char)" classname="parseRJSON — objects" time="0.000028" file="tests/rjson.test.js" line="165" assertions="1" />
+      <testcase name="keys: dot-notation" classname="parseRJSON — objects" time="0.000033" file="tests/rjson.test.js" line="168" assertions="1" />
+      <testcase name="keys: multi-dot" classname="parseRJSON — objects" time="0.000025" file="tests/rjson.test.js" line="171" assertions="1" />
+      <testcase name="keys: quoted with single quotes" classname="parseRJSON — objects" time="0.000037" file="tests/rjson.test.js" line="174" assertions="1" />
+      <testcase name="keys: quoted with double quotes" classname="parseRJSON — objects" time="0.000028" file="tests/rjson.test.js" line="177" assertions="1" />
+      <testcase name="keys: quoted with backticks" classname="parseRJSON — objects" time="0.000023" file="tests/rjson.test.js" line="180" assertions="1" />
+      <testcase name="keys: quoted key containing spaces is preserved inside quotes" classname="parseRJSON — objects" time="0.000031" file="tests/rjson.test.js" line="183" assertions="1" />
+      <testcase name="empty value → undefined" classname="parseRJSON — objects" time="0.000026" file="tests/rjson.test.js" line="186" assertions="1" />
+      <testcase name="trailing comma is ignored (no phantom key)" classname="parseRJSON — objects" time="0.000095" file="tests/rjson.test.js" line="189" assertions="1" />
+      <testcase name="nested objects" classname="parseRJSON — objects" time="0.000057" file="tests/rjson.test.js" line="192" assertions="1" />
+      <testcase name="object with all falsy values" classname="parseRJSON — objects" time="0.000165" file="tests/rjson.test.js" line="195" assertions="1" />
+      <testcase name="duplicate keys: last value wins" classname="parseRJSON — objects" time="0.000058" file="tests/rjson.test.js" line="204" assertions="1" />
+      <testcase name="whitespace around separator colon" classname="parseRJSON — objects" time="0.000032" file="tests/rjson.test.js" line="207" assertions="1" />
+      <testcase name="mixed whitespace (newlines, tabs, CR)" classname="parseRJSON — objects" time="0.000055" file="tests/rjson.test.js" line="210" assertions="1" />
+      <testcase name="deeply nested (5 levels)" classname="parseRJSON — objects" time="0.000264" file="tests/rjson.test.js" line="213" assertions="1" />
+      <testcase name="many keys" classname="parseRJSON — objects" time="0.000092" file="tests/rjson.test.js" line="218" assertions="2" />
+    </testsuite>
+    <testsuite name="parseRJSON — object error cases" file="tests/rjson.test.js" line="229" tests="7" assertions="7" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="missing closing paren throws" classname="parseRJSON — object error cases" time="0.000094" file="tests/rjson.test.js" line="230" assertions="1" />
+      <testcase name="wrong closing bracket throws" classname="parseRJSON — object error cases" time="0.000126" file="tests/rjson.test.js" line="233" assertions="1" />
+      <testcase name="= instead of : throws" classname="parseRJSON — object error cases" time="0.000105" file="tests/rjson.test.js" line="236" assertions="1" />
+      <testcase name="key starting with digit (unquoted) throws" classname="parseRJSON — object error cases" time="0.000065" file="tests/rjson.test.js" line="239" assertions="1" />
+      <testcase name="key starting with dot (unquoted) throws" classname="parseRJSON — object error cases" time="0.000055" file="tests/rjson.test.js" line="242" assertions="1" />
+      <testcase name="double colon key throws" classname="parseRJSON — object error cases" time="0.000065" file="tests/rjson.test.js" line="245" assertions="1" />
+      <testcase name="space in bare key throws" classname="parseRJSON — object error cases" time="0.000069" file="tests/rjson.test.js" line="248" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — arrays" file="tests/rjson.test.js" line="256" tests="18" assertions="22" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty array" classname="parseRJSON — arrays" time="0.000148" file="tests/rjson.test.js" line="257" assertions="1" />
+      <testcase name="empty array with whitespace" classname="parseRJSON — arrays" time="0.00004" file="tests/rjson.test.js" line="258" assertions="1" />
+      <testcase name="single element" classname="parseRJSON — arrays" time="0.000043" file="tests/rjson.test.js" line="261" assertions="1" />
+      <testcase name="multiple elements" classname="parseRJSON — arrays" time="0.000034" file="tests/rjson.test.js" line="263" assertions="1" />
+      <testcase name="mixed types" classname="parseRJSON — arrays" time="0.000049" file="tests/rjson.test.js" line="266" assertions="1" />
+      <testcase name="nested arrays" classname="parseRJSON — arrays" time="0.00003" file="tests/rjson.test.js" line="269" assertions="1" />
+      <testcase name="deeply nested (4 levels)" classname="parseRJSON — arrays" time="0.000029" file="tests/rjson.test.js" line="272" assertions="1" />
+      <testcase name="trailing comma is ignored" classname="parseRJSON — arrays" time="0.000029" file="tests/rjson.test.js" line="275" assertions="1" />
+      <testcase name="double trailing comma adds one undefined" classname="parseRJSON — arrays" time="0.000037" file="tests/rjson.test.js" line="278" assertions="1" />
+      <testcase name="leading comma → undefined first element" classname="parseRJSON — arrays" time="0.000021" file="tests/rjson.test.js" line="281" assertions="1" />
+      <testcase name="single comma → one undefined" classname="parseRJSON — arrays" time="0.000017" file="tests/rjson.test.js" line="284" assertions="1" />
+      <testcase name="double comma → two undefineds" classname="parseRJSON — arrays" time="0.000016" file="tests/rjson.test.js" line="287" assertions="1" />
+      <testcase name="explicit null elements" classname="parseRJSON — arrays" time="0.000033" file="tests/rjson.test.js" line="290" assertions="1" />
+      <testcase name="explicit undefined elements" classname="parseRJSON — arrays" time="0.000021" file="tests/rjson.test.js" line="293" assertions="1" />
+      <testcase name="empty string elements" classname="parseRJSON — arrays" time="0.000019" file="tests/rjson.test.js" line="296" assertions="1" />
+      <testcase name="mixed empties and values" classname="parseRJSON — arrays" time="0.00002" file="tests/rjson.test.js" line="299" assertions="1" />
+      <testcase name="all special numbers" classname="parseRJSON — arrays" time="0.000081" file="tests/rjson.test.js" line="302" assertions="5" />
+      <testcase name="whitespace between elements" classname="parseRJSON — arrays" time="0.000042" file="tests/rjson.test.js" line="311" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — array error cases" file="tests/rjson.test.js" line="319" tests="4" assertions="4" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="missing closing _) throws" classname="parseRJSON — array error cases" time="0.000067" file="tests/rjson.test.js" line="320" assertions="1" />
+      <testcase name="opening _( without closing throws" classname="parseRJSON — array error cases" time="0.00008" file="tests/rjson.test.js" line="323" assertions="1" />
+      <testcase name="( instead of _( throws for array (key starting with digit)" classname="parseRJSON — array error cases" time="0.000055" file="tests/rjson.test.js" line="326" assertions="1" />
+      <testcase name="mismatched brackets _(1,2,3) throws" classname="parseRJSON — array error cases" time="0.000057" file="tests/rjson.test.js" line="330" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — strings" file="tests/rjson.test.js" line="338" tests="16" assertions="16" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="single-quoted" classname="parseRJSON — strings" time="0.00002" file="tests/rjson.test.js" line="339" assertions="1" />
+      <testcase name="double-quoted" classname="parseRJSON — strings" time="0.000035" file="tests/rjson.test.js" line="340" assertions="1" />
+      <testcase name="backtick-quoted" classname="parseRJSON — strings" time="0.000016" file="tests/rjson.test.js" line="341" assertions="1" />
+      <testcase name="empty string" classname="parseRJSON — strings" time="0.000012" file="tests/rjson.test.js" line="343" assertions="1" />
+      <testcase name="empty double-quoted" classname="parseRJSON — strings" time="0.000014" file="tests/rjson.test.js" line="344" assertions="1" />
+      <testcase name="empty backtick" classname="parseRJSON — strings" time="0.000012" file="tests/rjson.test.js" line="345" assertions="1" />
+      <testcase name="escaped delimiter (single quote)" classname="parseRJSON — strings" time="0.000024" file="tests/rjson.test.js" line="347" assertions="1" />
+      <testcase name="escaped backslash" classname="parseRJSON — strings" time="0.000024" file="tests/rjson.test.js" line="350" assertions="1" />
+      <testcase name="double-quote inside single-quoted string (no escape needed)" classname="parseRJSON — strings" time="0.000017" file="tests/rjson.test.js" line="353" assertions="1" />
+      <testcase name="single-quote inside double-quoted string (no escape needed)" classname="parseRJSON — strings" time="0.000021" file="tests/rjson.test.js" line="356" assertions="1" />
+      <testcase name="unicode emoji" classname="parseRJSON — strings" time="0.000016" file="tests/rjson.test.js" line="359" assertions="1" />
+      <testcase name="ethiopic script" classname="parseRJSON — strings" time="0.000013" file="tests/rjson.test.js" line="362" assertions="1" />
+      <testcase name="null byte and control characters are preserved verbatim" classname="parseRJSON — strings" time="0.000037" file="tests/rjson.test.js" line="365" assertions="1" />
+      <testcase name="unterminated single-quote string throws" classname="parseRJSON — strings" time="0.000058" file="tests/rjson.test.js" line="371" assertions="1" />
+      <testcase name="unterminated double-quote string throws" classname="parseRJSON — strings" time="0.00005" file="tests/rjson.test.js" line="374" assertions="1" />
+      <testcase name="unterminated backtick string throws" classname="parseRJSON — strings" time="0.000047" file="tests/rjson.test.js" line="377" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — numbers" file="tests/rjson.test.js" line="385" tests="17" assertions="17" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="integer" classname="parseRJSON — numbers" time="0.00002" file="tests/rjson.test.js" line="386" assertions="1" />
+      <testcase name="negative integer" classname="parseRJSON — numbers" time="0.000017" file="tests/rjson.test.js" line="387" assertions="1" />
+      <testcase name="positive sign" classname="parseRJSON — numbers" time="0.000014" file="tests/rjson.test.js" line="388" assertions="1" />
+      <testcase name="decimal" classname="parseRJSON — numbers" time="0.000018" file="tests/rjson.test.js" line="389" assertions="1" />
+      <testcase name="leading decimal point (.5)" classname="parseRJSON — numbers" time="0.000039" file="tests/rjson.test.js" line="390" assertions="1" />
+      <testcase name="zero" classname="parseRJSON — numbers" time="0.00006" file="tests/rjson.test.js" line="392" assertions="1" />
+      <testcase name="negative zero" classname="parseRJSON — numbers" time="0.000032" file="tests/rjson.test.js" line="393" assertions="1" />
+      <testcase name="scientific notation lower e" classname="parseRJSON — numbers" time="0.000023" file="tests/rjson.test.js" line="397" assertions="1" />
+      <testcase name="scientific notation upper E" classname="parseRJSON — numbers" time="0.000015" file="tests/rjson.test.js" line="399" assertions="1" />
+      <testcase name="negative exponent" classname="parseRJSON — numbers" time="0.000027" file="tests/rjson.test.js" line="401" assertions="1" />
+      <testcase name="positive exponent with + sign" classname="parseRJSON — numbers" time="0.000015" file="tests/rjson.test.js" line="403" assertions="1" />
+      <testcase name="very large integer" classname="parseRJSON — numbers" time="0.000018" file="tests/rjson.test.js" line="405" assertions="1" />
+      <testcase name="double decimal point throws" classname="parseRJSON — numbers" time="0.000064" file="tests/rjson.test.js" line="407" assertions="1" />
+      <testcase name="double exponent throws" classname="parseRJSON — numbers" time="0.000092" file="tests/rjson.test.js" line="409" assertions="1" />
+      <testcase name="incomplete exponent (1e) throws" classname="parseRJSON — numbers" time="0.000061" file="tests/rjson.test.js" line="411" assertions="1" />
+      <testcase name="incomplete exponent (1e+) throws" classname="parseRJSON — numbers" time="0.000054" file="tests/rjson.test.js" line="413" assertions="1" />
+      <testcase name="sign in middle of integer throws" classname="parseRJSON — numbers" time="0.000084" file="tests/rjson.test.js" line="415" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — mapped arrays" file="tests/rjson.test.js" line="423" tests="20" assertions="23" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="boolean true value" classname="parseRJSON — mapped arrays" time="0.000232" file="tests/rjson.test.js" line="424" assertions="1" />
+      <testcase name="boolean false value" classname="parseRJSON — mapped arrays" time="0.000037" file="tests/rjson.test.js" line="427" assertions="1" />
+      <testcase name="numeric value 0" classname="parseRJSON — mapped arrays" time="0.000035" file="tests/rjson.test.js" line="430" assertions="1" />
+      <testcase name="numeric value 1" classname="parseRJSON — mapped arrays" time="0.000023" file="tests/rjson.test.js" line="433" assertions="1" />
+      <testcase name="negative numeric value" classname="parseRJSON — mapped arrays" time="0.000037" file="tests/rjson.test.js" line="436" assertions="1" />
+      <testcase name="string value" classname="parseRJSON — mapped arrays" time="0.000051" file="tests/rjson.test.js" line="439" assertions="1" />
+      <testcase name="null value (N)" classname="parseRJSON — mapped arrays" time="0.000037" file="tests/rjson.test.js" line="445" assertions="1" />
+      <testcase name="undefined value (U)" classname="parseRJSON — mapped arrays" time="0.000026" file="tests/rjson.test.js" line="448" assertions="1" />
+      <testcase name="object value (escaped with backslash)" classname="parseRJSON — mapped arrays" time="0.000054" file="tests/rjson.test.js" line="451" assertions="1" />
+      <testcase name="array value" classname="parseRJSON — mapped arrays" time="0.00004" file="tests/rjson.test.js" line="457" assertions="1" />
+      <testcase name="nested mapped-array as value" classname="parseRJSON — mapped arrays" time="0.000202" file="tests/rjson.test.js" line="460" assertions="1" />
+      <testcase name="single key" classname="parseRJSON — mapped arrays" time="0.00003" file="tests/rjson.test.js" line="466" assertions="1" />
+      <testcase name="empty key list → empty object" classname="parseRJSON — mapped arrays" time="0.000032" file="tests/rjson.test.js" line="469" assertions="1" />
+      <testcase name="many keys" classname="parseRJSON — mapped arrays" time="0.000184" file="tests/rjson.test.js" line="472" assertions="2" />
+      <testcase name="duplicate keys: last write wins" classname="parseRJSON — mapped arrays" time="0.000031" file="tests/rjson.test.js" line="478" assertions="1" />
+      <testcase name="whitespace around value and keys" classname="parseRJSON — mapped arrays" time="0.00003" file="tests/rjson.test.js" line="481" assertions="1" />
+      <testcase name="whitespace with newlines inside" classname="parseRJSON — mapped arrays" time="0.000023" file="tests/rjson.test.js" line="484" assertions="1" />
+      <testcase name="trailing comma inside keys list (empty key appended)" classname="parseRJSON — mapped arrays" time="0.00005" file="tests/rjson.test.js" line="487" assertions="3" />
+      <testcase name="missing closing ~ throws" classname="parseRJSON — mapped arrays" time="0.000063" file="tests/rjson.test.js" line="495" assertions="1" />
+      <testcase name="unterminated mapped array throws" classname="parseRJSON — mapped arrays" time="0.000062" file="tests/rjson.test.js" line="498" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — parse options" file="tests/rjson.test.js" line="506" tests="6" assertions="6" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="keyOptions.noText: quoted key throws" classname="parseRJSON — parse options" time="0.000074" file="tests/rjson.test.js" line="507" assertions="1" />
+      <testcase name="keyOptions.noText: bare key still works" classname="parseRJSON — parse options" time="0.000124" file="tests/rjson.test.js" line="512" assertions="1" />
+      <testcase name="keyOptions.noEmpty: empty key throws" classname="parseRJSON — parse options" time="0.000086" file="tests/rjson.test.js" line="515" assertions="1" />
+      <testcase name="keyOptions.noEmpty: non-empty key still works" classname="parseRJSON — parse options" time="0.00007" file="tests/rjson.test.js" line="520" assertions="1" />
+      <testcase name="keyOptions.noDots: dots in key throws" classname="parseRJSON — parse options" time="0.000108" file="tests/rjson.test.js" line="523" assertions="1" />
+      <testcase name="keyOptions.noDots: no dots key still works" classname="parseRJSON — parse options" time="0.000058" file="tests/rjson.test.js" line="528" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — complex structures" file="tests/rjson.test.js" line="537" tests="5" assertions="15" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="user profile" classname="parseRJSON — complex structures" time="0.000135" file="tests/rjson.test.js" line="538" assertions="1" />
+      <testcase name="permission matrix" classname="parseRJSON — complex structures" time="0.000091" file="tests/rjson.test.js" line="556" assertions="6" />
+      <testcase name="API response with nested arrays and objects" classname="parseRJSON — complex structures" time="0.000068" file="tests/rjson.test.js" line="570" assertions="4" />
+      <testcase name="filter query with nested ranges" classname="parseRJSON — complex structures" time="0.000059" file="tests/rjson.test.js" line="582" assertions="3" />
+      <testcase name="heavily whitespaced complex structure" classname="parseRJSON — complex structures" time="0.000073" file="tests/rjson.test.js" line="592" assertions="1" />
+    </testsuite>
+    <testsuite name="parseRJSON — prototype-pollution safety" file="tests/rjson.test.js" line="619" tests="3" assertions="4" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="__proto__ key in object does not pollute Object prototype" classname="parseRJSON — prototype-pollution safety" time="0.000031" file="tests/rjson.test.js" line="620" assertions="1" />
+      <testcase name="constructor key in object is stored safely" classname="parseRJSON — prototype-pollution safety" time="0.000053" file="tests/rjson.test.js" line="627" assertions="2" />
+      <testcase name="__proto__ key in mapped array does not pollute prototype" classname="parseRJSON — prototype-pollution safety" time="0.000034" file="tests/rjson.test.js" line="634" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSON — basic types" file="tests/rjson.test.js" line="644" tests="14" assertions="14" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="string → single-quoted" classname="stringifyRJSON — basic types" time="0.000179" file="tests/rjson.test.js" line="645" assertions="1" />
+      <testcase name="integer" classname="stringifyRJSON — basic types" time="0.000094" file="tests/rjson.test.js" line="648" assertions="1" />
+      <testcase name="float" classname="stringifyRJSON — basic types" time="0.000108" file="tests/rjson.test.js" line="649" assertions="1" />
+      <testcase name="true → T" classname="stringifyRJSON — basic types" time="0.000025" file="tests/rjson.test.js" line="650" assertions="1" />
+      <testcase name="false → F" classname="stringifyRJSON — basic types" time="0.000018" file="tests/rjson.test.js" line="651" assertions="1" />
+      <testcase name="null → N" classname="stringifyRJSON — basic types" time="0.000011" file="tests/rjson.test.js" line="652" assertions="1" />
+      <testcase name="undefined → U" classname="stringifyRJSON — basic types" time="0.00001" file="tests/rjson.test.js" line="653" assertions="1" />
+      <testcase name="NaN → X" classname="stringifyRJSON — basic types" time="0.000021" file="tests/rjson.test.js" line="654" assertions="1" />
+      <testcase name="+Infinity → I" classname="stringifyRJSON — basic types" time="0.000014" file="tests/rjson.test.js" line="655" assertions="1" />
+      <testcase name="-Infinity → -I" classname="stringifyRJSON — basic types" time="0.000014" file="tests/rjson.test.js" line="656" assertions="1" />
+      <testcase name="-0 → -0" classname="stringifyRJSON — basic types" time="0.000018" file="tests/rjson.test.js" line="657" assertions="1" />
+      <testcase name="+0 → 0" classname="stringifyRJSON — basic types" time="0.000012" file="tests/rjson.test.js" line="658" assertions="1" />
+      <testcase name="bigint falls back to stringified text" classname="stringifyRJSON — basic types" time="0.000054" file="tests/rjson.test.js" line="660" assertions="1" />
+      <testcase name="symbol falls back to stringified text" classname="stringifyRJSON — basic types" time="0.000032" file="tests/rjson.test.js" line="663" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONText — delimiter selection" file="tests/rjson.test.js" line="674" tests="10" assertions="10" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty string → &quot;&quot;" classname="stringifyRJSONText — delimiter selection" time="0.000014" file="tests/rjson.test.js" line="675" assertions="1" />
+      <testcase name="plain string → single quotes" classname="stringifyRJSONText — delimiter selection" time="0.000013" file="tests/rjson.test.js" line="677" assertions="1" />
+      <testcase name="string with single quote → double quotes" classname="stringifyRJSONText — delimiter selection" time="0.000022" file="tests/rjson.test.js" line="680" assertions="1" />
+      <testcase name="string with double quote → single quotes" classname="stringifyRJSONText — delimiter selection" time="0.000022" file="tests/rjson.test.js" line="683" assertions="1" />
+      <testcase name="string with backtick → single quotes" classname="stringifyRJSONText — delimiter selection" time="0.000041" file="tests/rjson.test.js" line="686" assertions="1" />
+      <testcase name="string with single and double quotes → backtick" classname="stringifyRJSONText — delimiter selection" time="0.000016" file="tests/rjson.test.js" line="689" assertions="1" />
+      <testcase name="string with all three delimiters → escapes the least-frequent one" classname="stringifyRJSONText — delimiter selection" time="0.00004" file="tests/rjson.test.js" line="692" assertions="1" />
+      <testcase name="backslash is doubled" classname="stringifyRJSONText — delimiter selection" time="0.000017" file="tests/rjson.test.js" line="699" assertions="1" />
+      <testcase name="multiple backslashes roundtrip" classname="stringifyRJSONText — delimiter selection" time="0.000034" file="tests/rjson.test.js" line="702" assertions="1" />
+      <testcase name="unicode is preserved as-is" classname="stringifyRJSONText — delimiter selection" time="0.000022" file="tests/rjson.test.js" line="707" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONNumber" file="tests/rjson.test.js" line="717" tests="11" assertions="13" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="NaN → X" classname="stringifyRJSONNumber" time="0.000015" file="tests/rjson.test.js" line="718" assertions="1" />
+      <testcase name="+Infinity → I" classname="stringifyRJSONNumber" time="0.000013" file="tests/rjson.test.js" line="719" assertions="1" />
+      <testcase name="-Infinity → -I" classname="stringifyRJSONNumber" time="0.000019" file="tests/rjson.test.js" line="720" assertions="1" />
+      <testcase name="+0 → 0" classname="stringifyRJSONNumber" time="0.000017" file="tests/rjson.test.js" line="721" assertions="1" />
+      <testcase name="-0 → -0" classname="stringifyRJSONNumber" time="0.000012" file="tests/rjson.test.js" line="722" assertions="1" />
+      <testcase name="integer" classname="stringifyRJSONNumber" time="0.000011" file="tests/rjson.test.js" line="723" assertions="1" />
+      <testcase name="float" classname="stringifyRJSONNumber" time="0.000011" file="tests/rjson.test.js" line="724" assertions="1" />
+      <testcase name="negative" classname="stringifyRJSONNumber" time="0.000012" file="tests/rjson.test.js" line="725" assertions="1" />
+      <testcase name="large number uses shorter of decimal or exponential" classname="stringifyRJSONNumber" time="0.000045" file="tests/rjson.test.js" line="727" assertions="2" />
+      <testcase name="very small number uses exponential" classname="stringifyRJSONNumber" time="0.000038" file="tests/rjson.test.js" line="733" assertions="2" />
+      <testcase name="1e+20 representation is correct" classname="stringifyRJSONNumber" time="0.000043" file="tests/rjson.test.js" line="739" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONBoolean" file="tests/rjson.test.js" line="749" tests="2" assertions="2" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="true → T" classname="stringifyRJSONBoolean" time="0.00002" file="tests/rjson.test.js" line="750" assertions="1" />
+      <testcase name="false → F" classname="stringifyRJSONBoolean" time="0.000012" file="tests/rjson.test.js" line="751" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONKey" file="tests/rjson.test.js" line="758" tests="10" assertions="10" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty string → empty string" classname="stringifyRJSONKey" time="0.000074" file="tests/rjson.test.js" line="759" assertions="1" />
+      <testcase name="simple identifier" classname="stringifyRJSONKey" time="0.000019" file="tests/rjson.test.js" line="762" assertions="1" />
+      <testcase name="identifier with underscore" classname="stringifyRJSONKey" time="0.000014" file="tests/rjson.test.js" line="765" assertions="1" />
+      <testcase name="identifier with dot" classname="stringifyRJSONKey" time="0.000019" file="tests/rjson.test.js" line="768" assertions="1" />
+      <testcase name="identifier with digit (not first)" classname="stringifyRJSONKey" time="0.000021" file="tests/rjson.test.js" line="771" assertions="1" />
+      <testcase name="starts with digit → quoted" classname="stringifyRJSONKey" time="0.000019" file="tests/rjson.test.js" line="774" assertions="1" />
+      <testcase name="contains space → quoted" classname="stringifyRJSONKey" time="0.000021" file="tests/rjson.test.js" line="777" assertions="1" />
+      <testcase name="contains hyphen → quoted" classname="stringifyRJSONKey" time="0.000014" file="tests/rjson.test.js" line="780" assertions="1" />
+      <testcase name="contains @ → quoted" classname="stringifyRJSONKey" time="0.000012" file="tests/rjson.test.js" line="783" assertions="1" />
+      <testcase name="quoted key is parseable back" classname="stringifyRJSONKey" time="0.000051" file="tests/rjson.test.js" line="786" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONObject" file="tests/rjson.test.js" line="798" tests="4" assertions="7" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty object → ()" classname="stringifyRJSONObject" time="0.000218" file="tests/rjson.test.js" line="799" assertions="1" />
+      <testcase name="single property" classname="stringifyRJSONObject" time="0.000088" file="tests/rjson.test.js" line="802" assertions="1" />
+      <testcase name="multiple properties with various types" classname="stringifyRJSONObject" time="0.000103" file="tests/rjson.test.js" line="805" assertions="4" />
+      <testcase name="result is valid RJSON" classname="stringifyRJSONObject" time="0.000102" file="tests/rjson.test.js" line="813" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONArray" file="tests/rjson.test.js" line="824" tests="8" assertions="8" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty array → _()_" classname="stringifyRJSONArray" time="0.000105" file="tests/rjson.test.js" line="825" assertions="1" />
+      <testcase name="single number element" classname="stringifyRJSONArray" time="0.000023" file="tests/rjson.test.js" line="828" assertions="1" />
+      <testcase name="multiple elements" classname="stringifyRJSONArray" time="0.000018" file="tests/rjson.test.js" line="831" assertions="1" />
+      <testcase name="[undefined] → _(,)_" classname="stringifyRJSONArray" time="0.000016" file="tests/rjson.test.js" line="834" assertions="1" />
+      <testcase name="[undefined, undefined] → _(,,)_" classname="stringifyRJSONArray" time="0.000015" file="tests/rjson.test.js" line="837" assertions="1" />
+      <testcase name="[1, undefined] → _(1,,)_" classname="stringifyRJSONArray" time="0.000028" file="tests/rjson.test.js" line="840" assertions="1" />
+      <testcase name="[1, undefined, 2] → _(1,,2)_" classname="stringifyRJSONArray" time="0.000017" file="tests/rjson.test.js" line="843" assertions="1" />
+      <testcase name="result is valid RJSON" classname="stringifyRJSONArray" time="0.00005" file="tests/rjson.test.js" line="846" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyRJSONMappedArray" file="tests/rjson.test.js" line="856" tests="11" assertions="12" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="boolean true" classname="stringifyRJSONMappedArray" time="0.000092" file="tests/rjson.test.js" line="857" assertions="1" />
+      <testcase name="boolean false" classname="stringifyRJSONMappedArray" time="0.000022" file="tests/rjson.test.js" line="862" assertions="1" />
+      <testcase name="number" classname="stringifyRJSONMappedArray" time="0.000023" file="tests/rjson.test.js" line="865" assertions="1" />
+      <testcase name="string value" classname="stringifyRJSONMappedArray" time="0.00002" file="tests/rjson.test.js" line="868" assertions="1" />
+      <testcase name="object value gets escape prefix" classname="stringifyRJSONMappedArray" time="0.000035" file="tests/rjson.test.js" line="873" assertions="1" />
+      <testcase name="array value (no escape needed)" classname="stringifyRJSONMappedArray" time="0.000023" file="tests/rjson.test.js" line="878" assertions="1" />
+      <testcase name="null value → ~\N(a)~ (null is typeof object, gets escape prefix)" classname="stringifyRJSONMappedArray" time="0.000039" file="tests/rjson.test.js" line="883" assertions="1" />
+      <testcase name="null mapped array result is valid RJSON" classname="stringifyRJSONMappedArray" time="0.000052" file="tests/rjson.test.js" line="887" assertions="1" />
+      <testcase name="undefined value → ~U(...)~" classname="stringifyRJSONMappedArray" time="0.000024" file="tests/rjson.test.js" line="892" assertions="1" />
+      <testcase name="result is valid RJSON" classname="stringifyRJSONMappedArray" time="0.000047" file="tests/rjson.test.js" line="895" assertions="1" />
+      <testcase name="object value result is valid RJSON" classname="stringifyRJSONMappedArray" time="0.000065" file="tests/rjson.test.js" line="900" assertions="2" />
+    </testsuite>
+    <testsuite name="rjson tagged template" file="tests/rjson.test.js" line="912" tests="6" assertions="6" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="basic usage" classname="rjson tagged template" time="0.000146" file="tests/rjson.test.js" line="913" assertions="1" />
+      <testcase name="array literal" classname="rjson tagged template" time="0.00008" file="tests/rjson.test.js" line="918" assertions="1" />
+      <testcase name="interpolated number value" classname="rjson tagged template" time="0.000052" file="tests/rjson.test.js" line="923" assertions="1" />
+      <testcase name="interpolated string value (safe when no RJSON special chars)" classname="rjson tagged template" time="0.000073" file="tests/rjson.test.js" line="929" assertions="1" />
+      <testcase name="interpolated boolean" classname="rjson tagged template" time="0.000045" file="tests/rjson.test.js" line="935" assertions="1" />
+      <testcase name="CAUTION: interpolating a string with apostrophes causes parse error" classname="rjson tagged template" time="0.000098" file="tests/rjson.test.js" line="942" assertions="1" />
+    </testsuite>
+    <testsuite name="RJSON namespace object" file="tests/rjson.test.js" line="953" tests="8" assertions="8" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="RJSON.parse delegates to parseRJSON" classname="RJSON namespace object" time="0.000058" file="tests/rjson.test.js" line="954" assertions="1" />
+      <testcase name="RJSON.stringify delegates to stringifyRJSON" classname="RJSON namespace object" time="0.000052" file="tests/rjson.test.js" line="957" assertions="1" />
+      <testcase name="RJSON.stringifyKey delegates to stringifyRJSONKey" classname="RJSON namespace object" time="0.000035" file="tests/rjson.test.js" line="960" assertions="1" />
+      <testcase name="RJSON.stringifyObject delegates" classname="RJSON namespace object" time="0.000032" file="tests/rjson.test.js" line="963" assertions="1" />
+      <testcase name="RJSON.stringifyMappedArray delegates" classname="RJSON namespace object" time="0.000027" file="tests/rjson.test.js" line="966" assertions="1" />
+      <testcase name="RJSON.stringifyText delegates" classname="RJSON namespace object" time="0.000027" file="tests/rjson.test.js" line="971" assertions="1" />
+      <testcase name="RJSON.stringifyNumber delegates" classname="RJSON namespace object" time="0.000028" file="tests/rjson.test.js" line="974" assertions="1" />
+      <testcase name="RJSON.stringifyBoolean delegates" classname="RJSON namespace object" time="0.000014" file="tests/rjson.test.js" line="977" assertions="1" />
+    </testsuite>
+    <testsuite name="roundtrip — primitive matrix" file="tests/rjson.test.js" line="985" tests="25" assertions="25" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="true" classname="roundtrip — primitive matrix" time="0.000091" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="false" classname="roundtrip — primitive matrix" time="0.000006" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="null" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="undefined" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="0" classname="roundtrip — primitive matrix" time="0.000043" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="42" classname="roundtrip — primitive matrix" time="0.000007" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="-1" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="3.14" classname="roundtrip — primitive matrix" time="0.000008" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="1e-10" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="-0 (sign preserved)" classname="roundtrip — primitive matrix" time="0.000006" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="empty string" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="simple string" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="string with single quote" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="string with double quote" classname="roundtrip — primitive matrix" time="0.000008" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="string with all three quote types" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="backslash" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="double backslash" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="trailing backslash" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="emoji" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="ZWJ emoji" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="ethiopic" classname="roundtrip — primitive matrix" time="0.000002" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="mixed unicode" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson.test.js" line="1012" assertions="1" />
+      <testcase name="NaN → NaN" classname="roundtrip — primitive matrix" time="0.000031" file="tests/rjson.test.js" line="1026" assertions="1" />
+      <testcase name="+Infinity → +Infinity" classname="roundtrip — primitive matrix" time="0.000027" file="tests/rjson.test.js" line="1029" assertions="1" />
+      <testcase name="-Infinity → -Infinity" classname="roundtrip — primitive matrix" time="0.000016" file="tests/rjson.test.js" line="1032" assertions="1" />
+    </testsuite>
+    <testsuite name="roundtrip — complex structures" file="tests/rjson.test.js" line="1040" tests="13" assertions="22" failures="0" skipped="0" time="0.002" hostname="gift-of-god">
+      <testcase name="nested object" classname="roundtrip — complex structures" time="0.000099" file="tests/rjson.test.js" line="1041" assertions="1" />
+      <testcase name="array of objects" classname="roundtrip — complex structures" time="0.000112" file="tests/rjson.test.js" line="1046" assertions="1" />
+      <testcase name="object with all types" classname="roundtrip — complex structures" time="0.000099" file="tests/rjson.test.js" line="1051" assertions="1" />
+      <testcase name="sparse array (undefined holes)" classname="roundtrip — complex structures" time="0.000044" file="tests/rjson.test.js" line="1064" assertions="1" />
+      <testcase name="array with only undefineds" classname="roundtrip — complex structures" time="0.000028" file="tests/rjson.test.js" line="1069" assertions="1" />
+      <testcase name="large array (1000 elements)" classname="roundtrip — complex structures" time="0.001598" file="tests/rjson.test.js" line="1073" assertions="1" />
+      <testcase name="object with 50 properties" classname="roundtrip — complex structures" time="0.000388" file="tests/rjson.test.js" line="1078" assertions="1" />
+      <testcase name="deeply nested (20 levels of objects)" classname="roundtrip — complex structures" time="0.000153" file="tests/rjson.test.js" line="1085" assertions="1" />
+      <testcase name="deeply nested (50 levels of arrays)" classname="roundtrip — complex structures" time="0.000163" file="tests/rjson.test.js" line="1091" assertions="1" />
+      <testcase name="unicode in keys and values" classname="roundtrip — complex structures" time="0.000093" file="tests/rjson.test.js" line="1098" assertions="1" />
+      <testcase name="special-char keys roundtrip via quoting" classname="roundtrip — complex structures" time="0.000087" file="tests/rjson.test.js" line="1103" assertions="1" />
+      <testcase name="full big object with IEEE 754 specials" classname="roundtrip — complex structures" time="0.000247" file="tests/rjson.test.js" line="1108" assertions="10" />
+      <testcase name="string with 10 000 characters" classname="roundtrip — complex structures" time="0.001106" file="tests/rjson.test.js" line="1135" assertions="1" />
+    </testsuite>
+    <testsuite name="whitespace — exhaustive coverage" file="tests/rjson.test.js" line="1145" tests="17" assertions="17" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="object: spaces around all tokens" classname="whitespace — exhaustive coverage" time="0.000124" file="tests/rjson.test.js" line="1148" assertions="1" />
+      <testcase name="object: tabs" classname="whitespace — exhaustive coverage" time="0.000053" file="tests/rjson.test.js" line="1151" assertions="1" />
+      <testcase name="object: newlines" classname="whitespace — exhaustive coverage" time="0.000061" file="tests/rjson.test.js" line="1154" assertions="1" />
+      <testcase name="object: carriage returns" classname="whitespace — exhaustive coverage" time="0.000063" file="tests/rjson.test.js" line="1157" assertions="1" />
+      <testcase name="array: mixed whitespace between elements" classname="whitespace — exhaustive coverage" time="0.000053" file="tests/rjson.test.js" line="1160" assertions="1" />
+      <testcase name="mapped array: whitespace around value token" classname="whitespace — exhaustive coverage" time="0.000084" file="tests/rjson.test.js" line="1163" assertions="1" />
+      <testcase name="mapped array: newlines everywhere" classname="whitespace — exhaustive coverage" time="0.000121" file="tests/rjson.test.js" line="1166" assertions="1" />
+      <testcase name="whitespace around booleans and null" classname="whitespace — exhaustive coverage" time="0.000087" file="tests/rjson.test.js" line="1169" assertions="1" />
+      <testcase name="whitespace around number token" classname="whitespace — exhaustive coverage" time="0.000043" file="tests/rjson.test.js" line="1177" assertions="1" />
+      <testcase name="whitespace around string token" classname="whitespace — exhaustive coverage" time="0.00008" file="tests/rjson.test.js" line="1180" assertions="1" />
+      <testcase name="whitespace INSIDE string is preserved" classname="whitespace — exhaustive coverage" time="0.000055" file="tests/rjson.test.js" line="1183" assertions="1" />
+      <testcase name="leading/trailing document whitespace" classname="whitespace — exhaustive coverage" time="0.000054" file="tests/rjson.test.js" line="1186" assertions="1" />
+      <testcase name="nested objects with whitespace at every level" classname="whitespace — exhaustive coverage" time="0.000067" file="tests/rjson.test.js" line="1189" assertions="1" />
+      <testcase name="nested arrays with whitespace" classname="whitespace — exhaustive coverage" time="0.000088" file="tests/rjson.test.js" line="1194" assertions="1" />
+      <testcase name="deeply nested with whitespace" classname="whitespace — exhaustive coverage" time="0.000117" file="tests/rjson.test.js" line="1200" assertions="1" />
+      <testcase name="trailing comma with whitespace in object" classname="whitespace — exhaustive coverage" time="0.000056" file="tests/rjson.test.js" line="1207" assertions="1" />
+      <testcase name="trailing comma with whitespace in array" classname="whitespace — exhaustive coverage" time="0.000059" file="tests/rjson.test.js" line="1210" assertions="1" />
+    </testsuite>
+    <testsuite name="trailing-comma semantics" file="tests/rjson.test.js" line="1218" tests="7" assertions="7" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="array: single trailing comma → ignored" classname="trailing-comma semantics" time="0.000046" file="tests/rjson.test.js" line="1219" assertions="1" />
+      <testcase name="array: double trailing comma → one extra undefined" classname="trailing-comma semantics" time="0.000048" file="tests/rjson.test.js" line="1222" assertions="1" />
+      <testcase name="array: triple trailing comma → two extra undefineds" classname="trailing-comma semantics" time="0.000046" file="tests/rjson.test.js" line="1225" assertions="1" />
+      <testcase name="object: single trailing comma → ignored" classname="trailing-comma semantics" time="0.000052" file="tests/rjson.test.js" line="1228" assertions="1" />
+      <testcase name="mapped array: single trailing comma → ignored" classname="trailing-comma semantics" time="0.000049" file="tests/rjson.test.js" line="1231" assertions="1" />
+      <testcase name="array: only one comma → [undefined]" classname="trailing-comma semantics" time="0.000045" file="tests/rjson.test.js" line="1234" assertions="1" />
+      <testcase name="array: two commas → [undefined, undefined]" classname="trailing-comma semantics" time="0.000041" file="tests/rjson.test.js" line="1237" assertions="1" />
+    </testsuite>
+    <testsuite name="type identity" file="tests/rjson.test.js" line="1245" tests="8" assertions="12" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="null is null, not undefined" classname="type identity" time="0.000073" file="tests/rjson.test.js" line="1246" assertions="2" />
+      <testcase name="undefined is undefined, not null" classname="type identity" time="0.00007" file="tests/rjson.test.js" line="1252" assertions="1" />
+      <testcase name="0 is 0, not false" classname="type identity" time="0.000072" file="tests/rjson.test.js" line="1257" assertions="2" />
+      <testcase name="empty string is &apos;&apos;, not null or undefined" classname="type identity" time="0.000078" file="tests/rjson.test.js" line="1263" assertions="2" />
+      <testcase name="arrays are arrays" classname="type identity" time="0.000048" file="tests/rjson.test.js" line="1269" assertions="1" />
+      <testcase name="objects are plain objects, not arrays" classname="type identity" time="0.000087" file="tests/rjson.test.js" line="1273" assertions="2" />
+      <testcase name="N inside array is null" classname="type identity" time="0.000045" file="tests/rjson.test.js" line="1279" assertions="1" />
+      <testcase name="empty slot inside array is undefined" classname="type identity" time="0.000037" file="tests/rjson.test.js" line="1284" assertions="1" />
+    </testsuite>
+  </testsuite>
+  <testsuite name="tests/rjson-typed-base.test.js" file="tests/rjson-typed-base.test.js" tests="285" assertions="328" failures="0" skipped="0" time="0.031138824" hostname="gift-of-god">
+    <testsuite name="TRJSONParseError" file="tests/rjson-typed-base.test.js" line="49" tests="6" assertions="9" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="is exported as a class" classname="TRJSONParseError" time="0.000025" file="tests/rjson-typed-base.test.js" line="50" assertions="1" />
+      <testcase name="thrown errors are instanceof TRJSONParseError" classname="TRJSONParseError" time="0.000708" file="tests/rjson-typed-base.test.js" line="54" assertions="1" />
+      <testcase name="error exposes .token as the bad character" classname="TRJSONParseError" time="0.000857" file="tests/rjson-typed-base.test.js" line="58" assertions="1" />
+      <testcase name="error exposes .lineStr as the parser state object" classname="TRJSONParseError" time="0.000139" file="tests/rjson-typed-base.test.js" line="67" assertions="2" />
+      <testcase name="error exposes .line pointing at the bad character" classname="TRJSONParseError" time="0.000091" file="tests/rjson-typed-base.test.js" line="78" assertions="2" />
+      <testcase name="error exposes .offset pointing at the bad character" classname="TRJSONParseError" time="0.000083" file="tests/rjson-typed-base.test.js" line="89" assertions="2" />
+    </testsuite>
+    <testsuite name="parseTRJSON — root-level primitives" file="tests/rjson-typed-base.test.js" line="106" tests="18" assertions="20" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="T → true" classname="parseTRJSON — root-level primitives" time="0.000031" file="tests/rjson-typed-base.test.js" line="107" assertions="1" />
+      <testcase name="F → false" classname="parseTRJSON — root-level primitives" time="0.00002" file="tests/rjson-typed-base.test.js" line="108" assertions="1" />
+      <testcase name="N → null" classname="parseTRJSON — root-level primitives" time="0.000031" file="tests/rjson-typed-base.test.js" line="109" assertions="1" />
+      <testcase name="U → undefined" classname="parseTRJSON — root-level primitives" time="0.000018" file="tests/rjson-typed-base.test.js" line="110" assertions="1" />
+      <testcase name="X → NaN" classname="parseTRJSON — root-level primitives" time="0.00019" file="tests/rjson-typed-base.test.js" line="111" assertions="1" />
+      <testcase name="I → +Infinity" classname="parseTRJSON — root-level primitives" time="0.000045" file="tests/rjson-typed-base.test.js" line="112" assertions="1" />
+      <testcase name="+I → +Infinity" classname="parseTRJSON — root-level primitives" time="0.000352" file="tests/rjson-typed-base.test.js" line="113" assertions="1" />
+      <testcase name="-I → -Infinity" classname="parseTRJSON — root-level primitives" time="0.000031" file="tests/rjson-typed-base.test.js" line="114" assertions="1" />
+      <testcase name="42 → number" classname="parseTRJSON — root-level primitives" time="0.000025" file="tests/rjson-typed-base.test.js" line="115" assertions="1" />
+      <testcase name="-3.14 → number" classname="parseTRJSON — root-level primitives" time="0.000021" file="tests/rjson-typed-base.test.js" line="116" assertions="1" />
+      <testcase name="1e5 → number" classname="parseTRJSON — root-level primitives" time="0.000019" file="tests/rjson-typed-base.test.js" line="117" assertions="1" />
+      <testcase name="&apos;hello&apos; → string" classname="parseTRJSON — root-level primitives" time="0.000222" file="tests/rjson-typed-base.test.js" line="118" assertions="1" />
+      <testcase name="&quot;hello&quot; → string" classname="parseTRJSON — root-level primitives" time="0.000026" file="tests/rjson-typed-base.test.js" line="119" assertions="1" />
+      <testcase name="`hello` → string" classname="parseTRJSON — root-level primitives" time="0.000016" file="tests/rjson-typed-base.test.js" line="120" assertions="1" />
+      <testcase name="empty string input → undefined" classname="parseTRJSON — root-level primitives" time="0.000029" file="tests/rjson-typed-base.test.js" line="121" assertions="1" />
+      <testcase name="whitespace-only input → undefined" classname="parseTRJSON — root-level primitives" time="0.000025" file="tests/rjson-typed-base.test.js" line="124" assertions="0" />
+      <testcase name="leading/trailing whitespace around a value is accepted" classname="parseTRJSON — root-level primitives" time="0.000047" file="tests/rjson-typed-base.test.js" line="128" assertions="3" />
+      <testcase name="extra tokens after a valid value throw" classname="parseTRJSON — root-level primitives" time="0.000112" file="tests/rjson-typed-base.test.js" line="134" assertions="2" />
+    </testsuite>
+    <testsuite name="parseTRJSON — objects" file="tests/rjson-typed-base.test.js" line="144" tests="23" assertions="24" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty object" classname="parseTRJSON — objects" time="0.000027" file="tests/rjson-typed-base.test.js" line="145" assertions="1" />
+      <testcase name="empty object with internal whitespace" classname="parseTRJSON — objects" time="0.000021" file="tests/rjson-typed-base.test.js" line="146" assertions="1" />
+      <testcase name="single key" classname="parseTRJSON — objects" time="0.000035" file="tests/rjson-typed-base.test.js" line="149" assertions="1" />
+      <testcase name="multiple keys" classname="parseTRJSON — objects" time="0.000048" file="tests/rjson-typed-base.test.js" line="152" assertions="1" />
+      <testcase name="keys: bare identifiers starting with letter" classname="parseTRJSON — objects" time="0.000058" file="tests/rjson-typed-base.test.js" line="155" assertions="1" />
+      <testcase name="keys: bare identifiers starting with underscore" classname="parseTRJSON — objects" time="0.000049" file="tests/rjson-typed-base.test.js" line="158" assertions="1" />
+      <testcase name="keys: only underscore" classname="parseTRJSON — objects" time="0.000045" file="tests/rjson-typed-base.test.js" line="161" assertions="1" />
+      <testcase name="keys: containing digit (not as first char)" classname="parseTRJSON — objects" time="0.00003" file="tests/rjson-typed-base.test.js" line="164" assertions="1" />
+      <testcase name="keys: dot-notation" classname="parseTRJSON — objects" time="0.000024" file="tests/rjson-typed-base.test.js" line="167" assertions="1" />
+      <testcase name="keys: multi-dot" classname="parseTRJSON — objects" time="0.000023" file="tests/rjson-typed-base.test.js" line="170" assertions="1" />
+      <testcase name="keys: quoted with single quotes" classname="parseTRJSON — objects" time="0.000036" file="tests/rjson-typed-base.test.js" line="173" assertions="1" />
+      <testcase name="keys: quoted with double quotes" classname="parseTRJSON — objects" time="0.000037" file="tests/rjson-typed-base.test.js" line="176" assertions="1" />
+      <testcase name="keys: quoted with backticks" classname="parseTRJSON — objects" time="0.000027" file="tests/rjson-typed-base.test.js" line="179" assertions="1" />
+      <testcase name="keys: quoted key containing spaces is preserved inside quotes" classname="parseTRJSON — objects" time="0.000024" file="tests/rjson-typed-base.test.js" line="182" assertions="1" />
+      <testcase name="empty value → undefined" classname="parseTRJSON — objects" time="0.000033" file="tests/rjson-typed-base.test.js" line="185" assertions="1" />
+      <testcase name="trailing comma is ignored (no phantom key)" classname="parseTRJSON — objects" time="0.000048" file="tests/rjson-typed-base.test.js" line="188" assertions="1" />
+      <testcase name="nested objects" classname="parseTRJSON — objects" time="0.000043" file="tests/rjson-typed-base.test.js" line="191" assertions="1" />
+      <testcase name="object with all falsy values" classname="parseTRJSON — objects" time="0.000069" file="tests/rjson-typed-base.test.js" line="194" assertions="1" />
+      <testcase name="duplicate keys: last value wins" classname="parseTRJSON — objects" time="0.000059" file="tests/rjson-typed-base.test.js" line="203" assertions="1" />
+      <testcase name="whitespace around separator colon" classname="parseTRJSON — objects" time="0.000036" file="tests/rjson-typed-base.test.js" line="206" assertions="1" />
+      <testcase name="mixed whitespace (newlines, tabs, CR)" classname="parseTRJSON — objects" time="0.000041" file="tests/rjson-typed-base.test.js" line="209" assertions="1" />
+      <testcase name="deeply nested (5 levels)" classname="parseTRJSON — objects" time="0.000053" file="tests/rjson-typed-base.test.js" line="212" assertions="1" />
+      <testcase name="many keys" classname="parseTRJSON — objects" time="0.000113" file="tests/rjson-typed-base.test.js" line="217" assertions="2" />
+    </testsuite>
+    <testsuite name="parseTRJSON — object error cases" file="tests/rjson-typed-base.test.js" line="228" tests="7" assertions="7" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="missing closing paren throws" classname="parseTRJSON — object error cases" time="0.000077" file="tests/rjson-typed-base.test.js" line="229" assertions="1" />
+      <testcase name="wrong closing bracket throws" classname="parseTRJSON — object error cases" time="0.00013" file="tests/rjson-typed-base.test.js" line="232" assertions="1" />
+      <testcase name="= instead of : throws" classname="parseTRJSON — object error cases" time="0.0001" file="tests/rjson-typed-base.test.js" line="235" assertions="1" />
+      <testcase name="key starting with digit (unquoted) throws" classname="parseTRJSON — object error cases" time="0.000079" file="tests/rjson-typed-base.test.js" line="238" assertions="1" />
+      <testcase name="key starting with dot (unquoted) throws" classname="parseTRJSON — object error cases" time="0.000077" file="tests/rjson-typed-base.test.js" line="241" assertions="1" />
+      <testcase name="double colon key throws" classname="parseTRJSON — object error cases" time="0.000082" file="tests/rjson-typed-base.test.js" line="244" assertions="1" />
+      <testcase name="space in bare key throws" classname="parseTRJSON — object error cases" time="0.00008" file="tests/rjson-typed-base.test.js" line="247" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — arrays" file="tests/rjson-typed-base.test.js" line="255" tests="18" assertions="22" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty array" classname="parseTRJSON — arrays" time="0.00022" file="tests/rjson-typed-base.test.js" line="256" assertions="1" />
+      <testcase name="empty array with whitespace" classname="parseTRJSON — arrays" time="0.00003" file="tests/rjson-typed-base.test.js" line="257" assertions="1" />
+      <testcase name="single element" classname="parseTRJSON — arrays" time="0.000068" file="tests/rjson-typed-base.test.js" line="260" assertions="1" />
+      <testcase name="multiple elements" classname="parseTRJSON — arrays" time="0.00007" file="tests/rjson-typed-base.test.js" line="262" assertions="1" />
+      <testcase name="mixed types" classname="parseTRJSON — arrays" time="0.000054" file="tests/rjson-typed-base.test.js" line="265" assertions="1" />
+      <testcase name="nested arrays" classname="parseTRJSON — arrays" time="0.000033" file="tests/rjson-typed-base.test.js" line="268" assertions="1" />
+      <testcase name="deeply nested (4 levels)" classname="parseTRJSON — arrays" time="0.000024" file="tests/rjson-typed-base.test.js" line="271" assertions="1" />
+      <testcase name="trailing comma is ignored" classname="parseTRJSON — arrays" time="0.000022" file="tests/rjson-typed-base.test.js" line="274" assertions="1" />
+      <testcase name="double trailing comma adds one undefined" classname="parseTRJSON — arrays" time="0.000022" file="tests/rjson-typed-base.test.js" line="277" assertions="1" />
+      <testcase name="leading comma → undefined first element" classname="parseTRJSON — arrays" time="0.00003" file="tests/rjson-typed-base.test.js" line="280" assertions="1" />
+      <testcase name="single comma → one undefined" classname="parseTRJSON — arrays" time="0.000029" file="tests/rjson-typed-base.test.js" line="283" assertions="1" />
+      <testcase name="double comma → two undefineds" classname="parseTRJSON — arrays" time="0.000019" file="tests/rjson-typed-base.test.js" line="286" assertions="1" />
+      <testcase name="explicit null elements" classname="parseTRJSON — arrays" time="0.000025" file="tests/rjson-typed-base.test.js" line="289" assertions="1" />
+      <testcase name="explicit undefined elements" classname="parseTRJSON — arrays" time="0.000021" file="tests/rjson-typed-base.test.js" line="292" assertions="1" />
+      <testcase name="empty string elements" classname="parseTRJSON — arrays" time="0.000023" file="tests/rjson-typed-base.test.js" line="295" assertions="1" />
+      <testcase name="mixed empties and values" classname="parseTRJSON — arrays" time="0.000023" file="tests/rjson-typed-base.test.js" line="298" assertions="1" />
+      <testcase name="all special numbers" classname="parseTRJSON — arrays" time="0.000071" file="tests/rjson-typed-base.test.js" line="301" assertions="5" />
+      <testcase name="whitespace between elements" classname="parseTRJSON — arrays" time="0.000042" file="tests/rjson-typed-base.test.js" line="310" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — array error cases" file="tests/rjson-typed-base.test.js" line="318" tests="4" assertions="4" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="missing closing _) throws" classname="parseTRJSON — array error cases" time="0.000076" file="tests/rjson-typed-base.test.js" line="319" assertions="1" />
+      <testcase name="opening _( without closing throws" classname="parseTRJSON — array error cases" time="0.00006" file="tests/rjson-typed-base.test.js" line="322" assertions="1" />
+      <testcase name="( instead of _( throws for array (key starting with digit)" classname="parseTRJSON — array error cases" time="0.000052" file="tests/rjson-typed-base.test.js" line="325" assertions="1" />
+      <testcase name="mismatched brackets _(1,2,3) throws" classname="parseTRJSON — array error cases" time="0.000078" file="tests/rjson-typed-base.test.js" line="329" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — strings" file="tests/rjson-typed-base.test.js" line="337" tests="16" assertions="16" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="single-quoted" classname="parseTRJSON — strings" time="0.00003" file="tests/rjson-typed-base.test.js" line="338" assertions="1" />
+      <testcase name="double-quoted" classname="parseTRJSON — strings" time="0.000016" file="tests/rjson-typed-base.test.js" line="339" assertions="1" />
+      <testcase name="backtick-quoted" classname="parseTRJSON — strings" time="0.000029" file="tests/rjson-typed-base.test.js" line="340" assertions="1" />
+      <testcase name="empty string" classname="parseTRJSON — strings" time="0.000016" file="tests/rjson-typed-base.test.js" line="342" assertions="1" />
+      <testcase name="empty double-quoted" classname="parseTRJSON — strings" time="0.000013" file="tests/rjson-typed-base.test.js" line="343" assertions="1" />
+      <testcase name="empty backtick" classname="parseTRJSON — strings" time="0.000022" file="tests/rjson-typed-base.test.js" line="344" assertions="1" />
+      <testcase name="escaped delimiter (single quote)" classname="parseTRJSON — strings" time="0.000021" file="tests/rjson-typed-base.test.js" line="346" assertions="1" />
+      <testcase name="escaped backslash" classname="parseTRJSON — strings" time="0.000026" file="tests/rjson-typed-base.test.js" line="349" assertions="1" />
+      <testcase name="double-quote inside single-quoted string (no escape needed)" classname="parseTRJSON — strings" time="0.000017" file="tests/rjson-typed-base.test.js" line="352" assertions="1" />
+      <testcase name="single-quote inside double-quoted string (no escape needed)" classname="parseTRJSON — strings" time="0.000013" file="tests/rjson-typed-base.test.js" line="355" assertions="1" />
+      <testcase name="unicode emoji" classname="parseTRJSON — strings" time="0.000016" file="tests/rjson-typed-base.test.js" line="358" assertions="1" />
+      <testcase name="ethiopic script" classname="parseTRJSON — strings" time="0.000025" file="tests/rjson-typed-base.test.js" line="361" assertions="1" />
+      <testcase name="null byte and control characters are preserved verbatim" classname="parseTRJSON — strings" time="0.000025" file="tests/rjson-typed-base.test.js" line="364" assertions="1" />
+      <testcase name="unterminated single-quote string throws" classname="parseTRJSON — strings" time="0.00006" file="tests/rjson-typed-base.test.js" line="370" assertions="1" />
+      <testcase name="unterminated double-quote string throws" classname="parseTRJSON — strings" time="0.000046" file="tests/rjson-typed-base.test.js" line="373" assertions="1" />
+      <testcase name="unterminated backtick string throws" classname="parseTRJSON — strings" time="0.000058" file="tests/rjson-typed-base.test.js" line="376" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — numbers" file="tests/rjson-typed-base.test.js" line="384" tests="17" assertions="17" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="integer" classname="parseTRJSON — numbers" time="0.000021" file="tests/rjson-typed-base.test.js" line="385" assertions="1" />
+      <testcase name="negative integer" classname="parseTRJSON — numbers" time="0.000015" file="tests/rjson-typed-base.test.js" line="386" assertions="1" />
+      <testcase name="positive sign" classname="parseTRJSON — numbers" time="0.000013" file="tests/rjson-typed-base.test.js" line="387" assertions="1" />
+      <testcase name="decimal" classname="parseTRJSON — numbers" time="0.000016" file="tests/rjson-typed-base.test.js" line="388" assertions="1" />
+      <testcase name="leading decimal point (.5)" classname="parseTRJSON — numbers" time="0.00009" file="tests/rjson-typed-base.test.js" line="389" assertions="1" />
+      <testcase name="zero" classname="parseTRJSON — numbers" time="0.000034" file="tests/rjson-typed-base.test.js" line="391" assertions="1" />
+      <testcase name="negative zero" classname="parseTRJSON — numbers" time="0.000028" file="tests/rjson-typed-base.test.js" line="392" assertions="1" />
+      <testcase name="scientific notation lower e" classname="parseTRJSON — numbers" time="0.000016" file="tests/rjson-typed-base.test.js" line="396" assertions="1" />
+      <testcase name="scientific notation upper E" classname="parseTRJSON — numbers" time="0.000013" file="tests/rjson-typed-base.test.js" line="398" assertions="1" />
+      <testcase name="negative exponent" classname="parseTRJSON — numbers" time="0.000018" file="tests/rjson-typed-base.test.js" line="400" assertions="1" />
+      <testcase name="positive exponent with + sign" classname="parseTRJSON — numbers" time="0.000013" file="tests/rjson-typed-base.test.js" line="402" assertions="1" />
+      <testcase name="very large integer" classname="parseTRJSON — numbers" time="0.000017" file="tests/rjson-typed-base.test.js" line="404" assertions="1" />
+      <testcase name="double decimal point throws" classname="parseTRJSON — numbers" time="0.00006" file="tests/rjson-typed-base.test.js" line="406" assertions="1" />
+      <testcase name="double exponent throws" classname="parseTRJSON — numbers" time="0.000091" file="tests/rjson-typed-base.test.js" line="408" assertions="1" />
+      <testcase name="incomplete exponent (1e) throws" classname="parseTRJSON — numbers" time="0.000075" file="tests/rjson-typed-base.test.js" line="410" assertions="1" />
+      <testcase name="incomplete exponent (1e+) throws" classname="parseTRJSON — numbers" time="0.000057" file="tests/rjson-typed-base.test.js" line="412" assertions="1" />
+      <testcase name="sign in middle of integer throws" classname="parseTRJSON — numbers" time="0.000068" file="tests/rjson-typed-base.test.js" line="414" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — mapped arrays" file="tests/rjson-typed-base.test.js" line="422" tests="20" assertions="23" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="boolean true value" classname="parseTRJSON — mapped arrays" time="0.000445" file="tests/rjson-typed-base.test.js" line="423" assertions="1" />
+      <testcase name="boolean false value" classname="parseTRJSON — mapped arrays" time="0.000048" file="tests/rjson-typed-base.test.js" line="426" assertions="1" />
+      <testcase name="numeric value 0" classname="parseTRJSON — mapped arrays" time="0.000033" file="tests/rjson-typed-base.test.js" line="429" assertions="1" />
+      <testcase name="numeric value 1" classname="parseTRJSON — mapped arrays" time="0.000038" file="tests/rjson-typed-base.test.js" line="432" assertions="1" />
+      <testcase name="negative numeric value" classname="parseTRJSON — mapped arrays" time="0.00003" file="tests/rjson-typed-base.test.js" line="435" assertions="1" />
+      <testcase name="string value" classname="parseTRJSON — mapped arrays" time="0.000072" file="tests/rjson-typed-base.test.js" line="438" assertions="1" />
+      <testcase name="null value (N)" classname="parseTRJSON — mapped arrays" time="0.000046" file="tests/rjson-typed-base.test.js" line="444" assertions="1" />
+      <testcase name="undefined value (U)" classname="parseTRJSON — mapped arrays" time="0.000031" file="tests/rjson-typed-base.test.js" line="447" assertions="1" />
+      <testcase name="object value (escaped with backslash)" classname="parseTRJSON — mapped arrays" time="0.000066" file="tests/rjson-typed-base.test.js" line="450" assertions="1" />
+      <testcase name="array value" classname="parseTRJSON — mapped arrays" time="0.000042" file="tests/rjson-typed-base.test.js" line="456" assertions="1" />
+      <testcase name="nested mapped-array as value" classname="parseTRJSON — mapped arrays" time="0.000038" file="tests/rjson-typed-base.test.js" line="459" assertions="1" />
+      <testcase name="single key" classname="parseTRJSON — mapped arrays" time="0.000033" file="tests/rjson-typed-base.test.js" line="465" assertions="1" />
+      <testcase name="empty key list → empty object" classname="parseTRJSON — mapped arrays" time="0.000027" file="tests/rjson-typed-base.test.js" line="468" assertions="1" />
+      <testcase name="many keys" classname="parseTRJSON — mapped arrays" time="0.000088" file="tests/rjson-typed-base.test.js" line="471" assertions="2" />
+      <testcase name="duplicate keys: last write wins" classname="parseTRJSON — mapped arrays" time="0.00003" file="tests/rjson-typed-base.test.js" line="477" assertions="1" />
+      <testcase name="whitespace around value and keys" classname="parseTRJSON — mapped arrays" time="0.000031" file="tests/rjson-typed-base.test.js" line="480" assertions="1" />
+      <testcase name="whitespace with newlines inside" classname="parseTRJSON — mapped arrays" time="0.000043" file="tests/rjson-typed-base.test.js" line="483" assertions="1" />
+      <testcase name="trailing comma inside keys list (empty key appended)" classname="parseTRJSON — mapped arrays" time="0.000041" file="tests/rjson-typed-base.test.js" line="486" assertions="3" />
+      <testcase name="missing closing ~ throws" classname="parseTRJSON — mapped arrays" time="0.000066" file="tests/rjson-typed-base.test.js" line="494" assertions="1" />
+      <testcase name="unterminated mapped array throws" classname="parseTRJSON — mapped arrays" time="0.000083" file="tests/rjson-typed-base.test.js" line="497" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — complex structures" file="tests/rjson-typed-base.test.js" line="505" tests="5" assertions="15" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="user profile" classname="parseTRJSON — complex structures" time="0.000153" file="tests/rjson-typed-base.test.js" line="506" assertions="1" />
+      <testcase name="permission matrix" classname="parseTRJSON — complex structures" time="0.000117" file="tests/rjson-typed-base.test.js" line="524" assertions="6" />
+      <testcase name="API response with nested arrays and objects" classname="parseTRJSON — complex structures" time="0.000088" file="tests/rjson-typed-base.test.js" line="538" assertions="4" />
+      <testcase name="filter query with nested ranges" classname="parseTRJSON — complex structures" time="0.000064" file="tests/rjson-typed-base.test.js" line="550" assertions="3" />
+      <testcase name="heavily whitespaced complex structure" classname="parseTRJSON — complex structures" time="0.000075" file="tests/rjson-typed-base.test.js" line="560" assertions="1" />
+    </testsuite>
+    <testsuite name="parseTRJSON — prototype-pollution safety" file="tests/rjson-typed-base.test.js" line="587" tests="3" assertions="4" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="__proto__ key in object does not pollute Object prototype" classname="parseTRJSON — prototype-pollution safety" time="0.00003" file="tests/rjson-typed-base.test.js" line="588" assertions="1" />
+      <testcase name="constructor key in object is stored safely" classname="parseTRJSON — prototype-pollution safety" time="0.000034" file="tests/rjson-typed-base.test.js" line="595" assertions="2" />
+      <testcase name="__proto__ key in mapped array does not pollute prototype" classname="parseTRJSON — prototype-pollution safety" time="0.000037" file="tests/rjson-typed-base.test.js" line="602" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSON — basic types" file="tests/rjson-typed-base.test.js" line="612" tests="14" assertions="14" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="string → single-quoted" classname="stringifyTRJSON — basic types" time="0.000159" file="tests/rjson-typed-base.test.js" line="613" assertions="1" />
+      <testcase name="integer" classname="stringifyTRJSON — basic types" time="0.000078" file="tests/rjson-typed-base.test.js" line="616" assertions="1" />
+      <testcase name="float" classname="stringifyTRJSON — basic types" time="0.000025" file="tests/rjson-typed-base.test.js" line="617" assertions="1" />
+      <testcase name="true → T" classname="stringifyTRJSON — basic types" time="0.000025" file="tests/rjson-typed-base.test.js" line="618" assertions="1" />
+      <testcase name="false → F" classname="stringifyTRJSON — basic types" time="0.000013" file="tests/rjson-typed-base.test.js" line="619" assertions="1" />
+      <testcase name="null → N" classname="stringifyTRJSON — basic types" time="0.000019" file="tests/rjson-typed-base.test.js" line="620" assertions="1" />
+      <testcase name="undefined → U" classname="stringifyTRJSON — basic types" time="0.000023" file="tests/rjson-typed-base.test.js" line="621" assertions="1" />
+      <testcase name="NaN → X" classname="stringifyTRJSON — basic types" time="0.000018" file="tests/rjson-typed-base.test.js" line="622" assertions="1" />
+      <testcase name="+Infinity → I" classname="stringifyTRJSON — basic types" time="0.000013" file="tests/rjson-typed-base.test.js" line="623" assertions="1" />
+      <testcase name="-Infinity → -I" classname="stringifyTRJSON — basic types" time="0.000014" file="tests/rjson-typed-base.test.js" line="624" assertions="1" />
+      <testcase name="-0 → -0" classname="stringifyTRJSON — basic types" time="0.000015" file="tests/rjson-typed-base.test.js" line="625" assertions="1" />
+      <testcase name="+0 → 0" classname="stringifyTRJSON — basic types" time="0.000012" file="tests/rjson-typed-base.test.js" line="626" assertions="1" />
+      <testcase name="bigint falls back to stringified text" classname="stringifyTRJSON — basic types" time="0.000023" file="tests/rjson-typed-base.test.js" line="628" assertions="1" />
+      <testcase name="symbol falls back to stringified text" classname="stringifyTRJSON — basic types" time="0.000031" file="tests/rjson-typed-base.test.js" line="631" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONText — delimiter selection" file="tests/rjson-typed-base.test.js" line="642" tests="10" assertions="10" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty string → &quot;&quot;" classname="stringifyTRJSONText — delimiter selection" time="0.000021" file="tests/rjson-typed-base.test.js" line="643" assertions="1" />
+      <testcase name="plain string → single quotes" classname="stringifyTRJSONText — delimiter selection" time="0.000015" file="tests/rjson-typed-base.test.js" line="645" assertions="1" />
+      <testcase name="string with single quote → double quotes" classname="stringifyTRJSONText — delimiter selection" time="0.000014" file="tests/rjson-typed-base.test.js" line="648" assertions="1" />
+      <testcase name="string with double quote → single quotes" classname="stringifyTRJSONText — delimiter selection" time="0.000018" file="tests/rjson-typed-base.test.js" line="651" assertions="1" />
+      <testcase name="string with backtick → single quotes" classname="stringifyTRJSONText — delimiter selection" time="0.00002" file="tests/rjson-typed-base.test.js" line="654" assertions="1" />
+      <testcase name="string with single and double quotes → backtick" classname="stringifyTRJSONText — delimiter selection" time="0.000015" file="tests/rjson-typed-base.test.js" line="657" assertions="1" />
+      <testcase name="string with all three delimiters → escapes the least-frequent one" classname="stringifyTRJSONText — delimiter selection" time="0.000041" file="tests/rjson-typed-base.test.js" line="660" assertions="1" />
+      <testcase name="backslash is doubled" classname="stringifyTRJSONText — delimiter selection" time="0.000027" file="tests/rjson-typed-base.test.js" line="667" assertions="1" />
+      <testcase name="multiple backslashes roundtrip" classname="stringifyTRJSONText — delimiter selection" time="0.000024" file="tests/rjson-typed-base.test.js" line="670" assertions="1" />
+      <testcase name="unicode is preserved as-is" classname="stringifyTRJSONText — delimiter selection" time="0.000027" file="tests/rjson-typed-base.test.js" line="675" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONNumber" file="tests/rjson-typed-base.test.js" line="685" tests="11" assertions="13" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="NaN → X" classname="stringifyTRJSONNumber" time="0.000015" file="tests/rjson-typed-base.test.js" line="686" assertions="1" />
+      <testcase name="+Infinity → I" classname="stringifyTRJSONNumber" time="0.000013" file="tests/rjson-typed-base.test.js" line="687" assertions="1" />
+      <testcase name="-Infinity → -I" classname="stringifyTRJSONNumber" time="0.000013" file="tests/rjson-typed-base.test.js" line="688" assertions="1" />
+      <testcase name="+0 → 0" classname="stringifyTRJSONNumber" time="0.000011" file="tests/rjson-typed-base.test.js" line="689" assertions="1" />
+      <testcase name="-0 → -0" classname="stringifyTRJSONNumber" time="0.000018" file="tests/rjson-typed-base.test.js" line="690" assertions="1" />
+      <testcase name="integer" classname="stringifyTRJSONNumber" time="0.000017" file="tests/rjson-typed-base.test.js" line="691" assertions="1" />
+      <testcase name="float" classname="stringifyTRJSONNumber" time="0.000013" file="tests/rjson-typed-base.test.js" line="692" assertions="1" />
+      <testcase name="negative" classname="stringifyTRJSONNumber" time="0.000017" file="tests/rjson-typed-base.test.js" line="693" assertions="1" />
+      <testcase name="large number uses shorter of decimal or exponential" classname="stringifyTRJSONNumber" time="0.000029" file="tests/rjson-typed-base.test.js" line="695" assertions="2" />
+      <testcase name="very small number uses exponential" classname="stringifyTRJSONNumber" time="0.000033" file="tests/rjson-typed-base.test.js" line="701" assertions="2" />
+      <testcase name="1e+20 representation is correct" classname="stringifyTRJSONNumber" time="0.000033" file="tests/rjson-typed-base.test.js" line="707" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONBoolean" file="tests/rjson-typed-base.test.js" line="717" tests="2" assertions="2" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="true → T" classname="stringifyTRJSONBoolean" time="0.000015" file="tests/rjson-typed-base.test.js" line="718" assertions="1" />
+      <testcase name="false → F" classname="stringifyTRJSONBoolean" time="0.000012" file="tests/rjson-typed-base.test.js" line="719" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONKey" file="tests/rjson-typed-base.test.js" line="726" tests="10" assertions="10" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty string → empty string" classname="stringifyTRJSONKey" time="0.000065" file="tests/rjson-typed-base.test.js" line="727" assertions="1" />
+      <testcase name="simple identifier" classname="stringifyTRJSONKey" time="0.000026" file="tests/rjson-typed-base.test.js" line="730" assertions="1" />
+      <testcase name="identifier with underscore" classname="stringifyTRJSONKey" time="0.000015" file="tests/rjson-typed-base.test.js" line="733" assertions="1" />
+      <testcase name="identifier with dot" classname="stringifyTRJSONKey" time="0.000024" file="tests/rjson-typed-base.test.js" line="736" assertions="1" />
+      <testcase name="identifier with digit (not first)" classname="stringifyTRJSONKey" time="0.000013" file="tests/rjson-typed-base.test.js" line="739" assertions="1" />
+      <testcase name="starts with digit → quoted" classname="stringifyTRJSONKey" time="0.000014" file="tests/rjson-typed-base.test.js" line="742" assertions="1" />
+      <testcase name="contains space → quoted" classname="stringifyTRJSONKey" time="0.000015" file="tests/rjson-typed-base.test.js" line="745" assertions="1" />
+      <testcase name="contains hyphen → quoted" classname="stringifyTRJSONKey" time="0.000028" file="tests/rjson-typed-base.test.js" line="748" assertions="1" />
+      <testcase name="contains @ → quoted" classname="stringifyTRJSONKey" time="0.000014" file="tests/rjson-typed-base.test.js" line="751" assertions="1" />
+      <testcase name="quoted key is parseable back" classname="stringifyTRJSONKey" time="0.000064" file="tests/rjson-typed-base.test.js" line="754" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONObject" file="tests/rjson-typed-base.test.js" line="766" tests="4" assertions="7" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty object → ()" classname="stringifyTRJSONObject" time="0.000228" file="tests/rjson-typed-base.test.js" line="767" assertions="1" />
+      <testcase name="single property" classname="stringifyTRJSONObject" time="0.000083" file="tests/rjson-typed-base.test.js" line="770" assertions="1" />
+      <testcase name="multiple properties with various types" classname="stringifyTRJSONObject" time="0.000061" file="tests/rjson-typed-base.test.js" line="773" assertions="4" />
+      <testcase name="result is valid RJSON" classname="stringifyTRJSONObject" time="0.00007" file="tests/rjson-typed-base.test.js" line="781" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONArray" file="tests/rjson-typed-base.test.js" line="792" tests="8" assertions="8" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="empty array → _()_" classname="stringifyTRJSONArray" time="0.000104" file="tests/rjson-typed-base.test.js" line="793" assertions="1" />
+      <testcase name="single number element" classname="stringifyTRJSONArray" time="0.000033" file="tests/rjson-typed-base.test.js" line="796" assertions="1" />
+      <testcase name="multiple elements" classname="stringifyTRJSONArray" time="0.000025" file="tests/rjson-typed-base.test.js" line="799" assertions="1" />
+      <testcase name="[undefined] → _(,)_" classname="stringifyTRJSONArray" time="0.000018" file="tests/rjson-typed-base.test.js" line="802" assertions="1" />
+      <testcase name="[undefined, undefined] → _(,,)_" classname="stringifyTRJSONArray" time="0.000017" file="tests/rjson-typed-base.test.js" line="805" assertions="1" />
+      <testcase name="[1, undefined] → _(1,,)_" classname="stringifyTRJSONArray" time="0.000018" file="tests/rjson-typed-base.test.js" line="808" assertions="1" />
+      <testcase name="[1, undefined, 2] → _(1,,2)_" classname="stringifyTRJSONArray" time="0.000035" file="tests/rjson-typed-base.test.js" line="811" assertions="1" />
+      <testcase name="result is valid RJSON" classname="stringifyTRJSONArray" time="0.000073" file="tests/rjson-typed-base.test.js" line="814" assertions="1" />
+    </testsuite>
+    <testsuite name="stringifyTRJSONMappedArray" file="tests/rjson-typed-base.test.js" line="824" tests="11" assertions="12" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="boolean true" classname="stringifyTRJSONMappedArray" time="0.000099" file="tests/rjson-typed-base.test.js" line="825" assertions="1" />
+      <testcase name="boolean false" classname="stringifyTRJSONMappedArray" time="0.00003" file="tests/rjson-typed-base.test.js" line="830" assertions="1" />
+      <testcase name="number" classname="stringifyTRJSONMappedArray" time="0.000019" file="tests/rjson-typed-base.test.js" line="833" assertions="1" />
+      <testcase name="string value" classname="stringifyTRJSONMappedArray" time="0.000021" file="tests/rjson-typed-base.test.js" line="836" assertions="1" />
+      <testcase name="object value gets escape prefix" classname="stringifyTRJSONMappedArray" time="0.000029" file="tests/rjson-typed-base.test.js" line="841" assertions="1" />
+      <testcase name="array value (no escape needed)" classname="stringifyTRJSONMappedArray" time="0.000023" file="tests/rjson-typed-base.test.js" line="846" assertions="1" />
+      <testcase name="null value → ~\N(a)~ (null is typeof object, gets escape prefix)" classname="stringifyTRJSONMappedArray" time="0.000027" file="tests/rjson-typed-base.test.js" line="851" assertions="1" />
+      <testcase name="null mapped array result is valid RJSON" classname="stringifyTRJSONMappedArray" time="0.000047" file="tests/rjson-typed-base.test.js" line="855" assertions="1" />
+      <testcase name="undefined value → ~U(...)~" classname="stringifyTRJSONMappedArray" time="0.000033" file="tests/rjson-typed-base.test.js" line="860" assertions="1" />
+      <testcase name="result is valid RJSON" classname="stringifyTRJSONMappedArray" time="0.000055" file="tests/rjson-typed-base.test.js" line="863" assertions="1" />
+      <testcase name="object value result is valid RJSON" classname="stringifyTRJSONMappedArray" time="0.000087" file="tests/rjson-typed-base.test.js" line="868" assertions="2" />
+    </testsuite>
+    <testsuite name="TRJSON namespace object" file="tests/rjson-typed-base.test.js" line="880" tests="8" assertions="8" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="TRJSON.parse delegates to parseTRJSON" classname="TRJSON namespace object" time="0.000048" file="tests/rjson-typed-base.test.js" line="881" assertions="1" />
+      <testcase name="TRJSON.stringify delegates to stringifyTRJSON" classname="TRJSON namespace object" time="0.000046" file="tests/rjson-typed-base.test.js" line="884" assertions="1" />
+      <testcase name="TRJSON.stringifyKey delegates to stringifyTRJSONKey" classname="TRJSON namespace object" time="0.000032" file="tests/rjson-typed-base.test.js" line="887" assertions="1" />
+      <testcase name="TRJSON.stringifyObject delegates" classname="TRJSON namespace object" time="0.000025" file="tests/rjson-typed-base.test.js" line="890" assertions="1" />
+      <testcase name="TRJSON.stringifyMappedArray delegates" classname="TRJSON namespace object" time="0.000023" file="tests/rjson-typed-base.test.js" line="893" assertions="1" />
+      <testcase name="TRJSON.stringifyText delegates" classname="TRJSON namespace object" time="0.000036" file="tests/rjson-typed-base.test.js" line="898" assertions="1" />
+      <testcase name="TRJSON.stringifyNumber delegates" classname="TRJSON namespace object" time="0.00002" file="tests/rjson-typed-base.test.js" line="901" assertions="1" />
+      <testcase name="TRJSON.stringifyBoolean delegates" classname="TRJSON namespace object" time="0.000038" file="tests/rjson-typed-base.test.js" line="904" assertions="1" />
+    </testsuite>
+    <testsuite name="roundtrip — primitive matrix" file="tests/rjson-typed-base.test.js" line="912" tests="25" assertions="25" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="true" classname="roundtrip — primitive matrix" time="0.000072" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="false" classname="roundtrip — primitive matrix" time="0.000006" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="null" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="undefined" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="0" classname="roundtrip — primitive matrix" time="0.000053" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="42" classname="roundtrip — primitive matrix" time="0.000008" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="-1" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="3.14" classname="roundtrip — primitive matrix" time="0.000014" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="1e-10" classname="roundtrip — primitive matrix" time="0.000007" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="-0 (sign preserved)" classname="roundtrip — primitive matrix" time="0.000006" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="empty string" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="simple string" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="string with single quote" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="string with double quote" classname="roundtrip — primitive matrix" time="0.000016" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="string with all three quote types" classname="roundtrip — primitive matrix" time="0.000006" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="backslash" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="double backslash" classname="roundtrip — primitive matrix" time="0.00001" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="trailing backslash" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="emoji" classname="roundtrip — primitive matrix" time="0.000007" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="ZWJ emoji" classname="roundtrip — primitive matrix" time="0.000003" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="ethiopic" classname="roundtrip — primitive matrix" time="0.000005" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="mixed unicode" classname="roundtrip — primitive matrix" time="0.000004" file="tests/rjson-typed-base.test.js" line="939" assertions="1" />
+      <testcase name="NaN → NaN" classname="roundtrip — primitive matrix" time="0.000039" file="tests/rjson-typed-base.test.js" line="953" assertions="1" />
+      <testcase name="+Infinity → +Infinity" classname="roundtrip — primitive matrix" time="0.000047" file="tests/rjson-typed-base.test.js" line="956" assertions="1" />
+      <testcase name="-Infinity → -Infinity" classname="roundtrip — primitive matrix" time="0.000021" file="tests/rjson-typed-base.test.js" line="959" assertions="1" />
+    </testsuite>
+    <testsuite name="roundtrip — complex structures" file="tests/rjson-typed-base.test.js" line="967" tests="13" assertions="22" failures="0" skipped="0" time="0.001" hostname="gift-of-god">
+      <testcase name="nested object" classname="roundtrip — complex structures" time="0.00006" file="tests/rjson-typed-base.test.js" line="968" assertions="1" />
+      <testcase name="array of objects" classname="roundtrip — complex structures" time="0.000107" file="tests/rjson-typed-base.test.js" line="973" assertions="1" />
+      <testcase name="object with all types" classname="roundtrip — complex structures" time="0.000138" file="tests/rjson-typed-base.test.js" line="978" assertions="1" />
+      <testcase name="sparse array (undefined holes)" classname="roundtrip — complex structures" time="0.000046" file="tests/rjson-typed-base.test.js" line="991" assertions="1" />
+      <testcase name="array with only undefineds" classname="roundtrip — complex structures" time="0.000048" file="tests/rjson-typed-base.test.js" line="996" assertions="1" />
+      <testcase name="large array (1000 elements)" classname="roundtrip — complex structures" time="0.001538" file="tests/rjson-typed-base.test.js" line="1000" assertions="1" />
+      <testcase name="object with 50 properties" classname="roundtrip — complex structures" time="0.000347" file="tests/rjson-typed-base.test.js" line="1005" assertions="1" />
+      <testcase name="deeply nested (20 levels of objects)" classname="roundtrip — complex structures" time="0.000182" file="tests/rjson-typed-base.test.js" line="1012" assertions="1" />
+      <testcase name="deeply nested (50 levels of arrays)" classname="roundtrip — complex structures" time="0.000157" file="tests/rjson-typed-base.test.js" line="1018" assertions="1" />
+      <testcase name="unicode in keys and values" classname="roundtrip — complex structures" time="0.000082" file="tests/rjson-typed-base.test.js" line="1025" assertions="1" />
+      <testcase name="special-char keys roundtrip via quoting" classname="roundtrip — complex structures" time="0.000076" file="tests/rjson-typed-base.test.js" line="1030" assertions="1" />
+      <testcase name="full big object with IEEE 754 specials" classname="roundtrip — complex structures" time="0.000217" file="tests/rjson-typed-base.test.js" line="1035" assertions="10" />
+      <testcase name="string with 10 000 characters" classname="roundtrip — complex structures" time="0.000568" file="tests/rjson-typed-base.test.js" line="1062" assertions="1" />
+    </testsuite>
+    <testsuite name="whitespace — exhaustive coverage" file="tests/rjson-typed-base.test.js" line="1072" tests="17" assertions="17" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="object: spaces around all tokens" classname="whitespace — exhaustive coverage" time="0.000079" file="tests/rjson-typed-base.test.js" line="1075" assertions="1" />
+      <testcase name="object: tabs" classname="whitespace — exhaustive coverage" time="0.000035" file="tests/rjson-typed-base.test.js" line="1078" assertions="1" />
+      <testcase name="object: newlines" classname="whitespace — exhaustive coverage" time="0.000031" file="tests/rjson-typed-base.test.js" line="1081" assertions="1" />
+      <testcase name="object: carriage returns" classname="whitespace — exhaustive coverage" time="0.000023" file="tests/rjson-typed-base.test.js" line="1084" assertions="1" />
+      <testcase name="array: mixed whitespace between elements" classname="whitespace — exhaustive coverage" time="0.000026" file="tests/rjson-typed-base.test.js" line="1087" assertions="1" />
+      <testcase name="mapped array: whitespace around value token" classname="whitespace — exhaustive coverage" time="0.000042" file="tests/rjson-typed-base.test.js" line="1090" assertions="1" />
+      <testcase name="mapped array: newlines everywhere" classname="whitespace — exhaustive coverage" time="0.000087" file="tests/rjson-typed-base.test.js" line="1093" assertions="1" />
+      <testcase name="whitespace around booleans and null" classname="whitespace — exhaustive coverage" time="0.000042" file="tests/rjson-typed-base.test.js" line="1096" assertions="1" />
+      <testcase name="whitespace around number token" classname="whitespace — exhaustive coverage" time="0.000025" file="tests/rjson-typed-base.test.js" line="1104" assertions="1" />
+      <testcase name="whitespace around string token" classname="whitespace — exhaustive coverage" time="0.000022" file="tests/rjson-typed-base.test.js" line="1107" assertions="1" />
+      <testcase name="whitespace INSIDE string is preserved" classname="whitespace — exhaustive coverage" time="0.00002" file="tests/rjson-typed-base.test.js" line="1110" assertions="1" />
+      <testcase name="leading/trailing document whitespace" classname="whitespace — exhaustive coverage" time="0.000022" file="tests/rjson-typed-base.test.js" line="1113" assertions="1" />
+      <testcase name="nested objects with whitespace at every level" classname="whitespace — exhaustive coverage" time="0.000026" file="tests/rjson-typed-base.test.js" line="1116" assertions="1" />
+      <testcase name="nested arrays with whitespace" classname="whitespace — exhaustive coverage" time="0.000037" file="tests/rjson-typed-base.test.js" line="1121" assertions="1" />
+      <testcase name="deeply nested with whitespace" classname="whitespace — exhaustive coverage" time="0.00007" file="tests/rjson-typed-base.test.js" line="1127" assertions="1" />
+      <testcase name="trailing comma with whitespace in object" classname="whitespace — exhaustive coverage" time="0.00004" file="tests/rjson-typed-base.test.js" line="1134" assertions="1" />
+      <testcase name="trailing comma with whitespace in array" classname="whitespace — exhaustive coverage" time="0.000023" file="tests/rjson-typed-base.test.js" line="1137" assertions="1" />
+    </testsuite>
+    <testsuite name="trailing-comma semantics" file="tests/rjson-typed-base.test.js" line="1145" tests="7" assertions="7" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="array: single trailing comma → ignored" classname="trailing-comma semantics" time="0.000021" file="tests/rjson-typed-base.test.js" line="1146" assertions="1" />
+      <testcase name="array: double trailing comma → one extra undefined" classname="trailing-comma semantics" time="0.000022" file="tests/rjson-typed-base.test.js" line="1149" assertions="1" />
+      <testcase name="array: triple trailing comma → two extra undefineds" classname="trailing-comma semantics" time="0.00002" file="tests/rjson-typed-base.test.js" line="1152" assertions="1" />
+      <testcase name="object: single trailing comma → ignored" classname="trailing-comma semantics" time="0.000024" file="tests/rjson-typed-base.test.js" line="1155" assertions="1" />
+      <testcase name="mapped array: single trailing comma → ignored" classname="trailing-comma semantics" time="0.000031" file="tests/rjson-typed-base.test.js" line="1158" assertions="1" />
+      <testcase name="array: only one comma → [undefined]" classname="trailing-comma semantics" time="0.00003" file="tests/rjson-typed-base.test.js" line="1161" assertions="1" />
+      <testcase name="array: two commas → [undefined, undefined]" classname="trailing-comma semantics" time="0.000023" file="tests/rjson-typed-base.test.js" line="1164" assertions="1" />
+    </testsuite>
+    <testsuite name="type identity" file="tests/rjson-typed-base.test.js" line="1172" tests="8" assertions="12" failures="0" skipped="0" time="0" hostname="gift-of-god">
+      <testcase name="null is null, not undefined" classname="type identity" time="0.000034" file="tests/rjson-typed-base.test.js" line="1173" assertions="2" />
+      <testcase name="undefined is undefined, not null" classname="type identity" time="0.000023" file="tests/rjson-typed-base.test.js" line="1179" assertions="1" />
+      <testcase name="0 is 0, not false" classname="type identity" time="0.000032" file="tests/rjson-typed-base.test.js" line="1184" assertions="2" />
+      <testcase name="empty string is &quot;&quot;, not null or undefined" classname="type identity" time="0.000028" file="tests/rjson-typed-base.test.js" line="1190" assertions="2" />
+      <testcase name="arrays are arrays" classname="type identity" time="0.000024" file="tests/rjson-typed-base.test.js" line="1196" assertions="1" />
+      <testcase name="objects are plain objects, not arrays" classname="type identity" time="0.000028" file="tests/rjson-typed-base.test.js" line="1200" assertions="2" />
+      <testcase name="N inside array is null" classname="type identity" time="0.000021" file="tests/rjson-typed-base.test.js" line="1206" assertions="1" />
+      <testcase name="empty slot inside array is undefined" classname="type identity" time="0.000016" file="tests/rjson-typed-base.test.js" line="1211" assertions="1" />
+    </testsuite>
+  </testsuite>
+</testsuites>

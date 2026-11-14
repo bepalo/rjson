@@ -15,6 +15,12 @@
 
 RJSON (Remote JavaScript Object Notation) is a specification and implementation inspired by RISON and it was originally designed for better frontend-to-backend communication via search parameters.
 
+Currently RJSON, TRJSON, TJSON parsing are provided by this library.
+
+- **RJSON**: The base RJSON parser and stringifier.
+- **TRJSON**: The typed RJSON parser and stringifier which validates while parsing based on the given schema.
+- **TJSON**: The Typed JSON parser and stringifier which validates while parsing based on the given schema.
+
 ## 🎯 Why RJSON?
 
 JSON is an excellent interchange format, but:
@@ -22,14 +28,16 @@ JSON is an excellent interchange format, but:
 - It is not as compressed as it can be
 - It is not url friendly
 - It cannot represent several JavaScript runtime values: `undefined` `NaN` `Infinity` `-Infinity` `-0`
+- It does not support mapped arrays such as `~T(a,b,c)~` -> `{a:true,b:true,c:true}`
 
-RJSON preserves these values while remaining compact, human-readable, and URL-friendly.
+RJSON preserves these values while remaining compact, human-readable, and URL-friendly. Now is typed and validated via a schema.
 
 ```ts
 const value = {
   active: true,
   deletedAt: undefined,
   score: NaN,
+  null: null,
   "limit.upper": Infinity,
   "limit.lower": -Infinity,
 };
@@ -40,11 +48,237 @@ const text = RJSON.stringify(value);
 Output:
 
 ```txt
-(active:T,deletedAt:U,score:X,limit.upper:I,limit.lower:-I)
+(active:T,deletedAt:U,score:X,null:N,limit.upper:I,limit.lower:-I)
+```
+
+An example of the TRJSON (Typed RJSON) parser.
+
+```ts
+import { TRJSON } from "@bepalo/rjson/typed";
+
+const parsed = TRJSON.parse(
+  `(
+    id: "u-1234",
+    name: "Adam El",
+    email: "adam@gmail.com",
+    age: 30,
+    // additional properties
+    "more-data": "Thank God and The Holy Virgin Mary!",
+    account.balance: 1000.50, // line-comments are now added
+    :N
+  )`,
+  {
+    version: "1.0",
+    schema: {
+      type: "object",
+      properties: {
+        id: {
+          type: "string",
+          pattern: "^u-\\d{4}$",
+          errors: {
+            syntax: "Invalid id",
+            type: "Invalid id type",
+            pattern: "Invalid id pattern",
+          },
+        },
+        name: {
+          type: "string",
+          pattern: "^[A-Z][a-zA-Z]+ [A-Z][a-zA-Z]+$",
+          minLength: 5,
+          maxLength: 30,
+          errors: {
+            syntax: "Invalid name",
+            type: "Invalid name type",
+            pattern: "Invalid name format. Expected 'Firstname Lastname'",
+            minLength: "name too short",
+            maxLength: "name too long",
+          },
+        },
+        email: {
+          type: "string",
+          format: "email",
+          maxLength: 30,
+          errors: {
+            syntax: "Invalid email",
+            type: "Invalid email type",
+            maxLength: "Email too long",
+          },
+        },
+        age: {
+          type: "integer",
+          minimum: 18,
+          maximum: 90,
+          errors: {
+            syntax: "Invalid age",
+            type: "Invalid age type",
+            minimum: "Age below 18",
+            maximum: "Age above 90",
+          },
+        },
+        flags: {
+          type: "<any>",
+          types: [
+            { type: "object", maxProperties: 5 },
+            { type: "mapped", maxKeys: 5 },
+          ],
+        },
+        "more-data": {
+          type: "<not>",
+          types: ["object", "array", "mapped"],
+        },
+      },
+      // required: ["id", "name", "email", "age"],
+      required: true,
+      optional: ["flags", "more-data"],
+      maxProperties: 7,
+      additionalProperties: true,
+      // additionalProperties: {
+      //   type: "any",
+      //   nullable: false
+      // },
+      // keyOptions: {
+      //   noDots: true,
+      //   noText: true,
+      //   noEmpty: true,
+      // },
+      errors: {
+        syntax: "Malformed data",
+        type: "Invalid data type",
+        keySyntax: "Invalid data property",
+        null: "Null data",
+        additionalProperty: "Extra property",
+        required: "Missing required properties",
+      },
+    },
+  },
+);
+```
+
+Output:
+
+```sh
+{
+  id: "u-1234",
+  name: "Adam",
+  email: "adam@gmail.com",
+  age: 30,
+  "more-data": "Thank God and The Holy Virgin Mary!",
+  "account.balance": 1000.5,
+  "": null,
+}
+```
+
+An example of the TJSON (Typed JSON) parser.
+
+```ts
+import { TJSON } from "@bepalo/rjson/typed-json";
+
+const parsed = TJSON.parse(
+  `{
+    "id": "u-1234",
+    "name": "Adam El",
+    "email": "adam@gmail.com",
+    "age": 30,
+    // additional properties
+    "more-data": "Thank God and The Holy Virgin Mary!",
+    "account.balance": 1000.50, // line-comments are now added
+    "": null
+  }`,
+  {
+    version: "1.0",
+    schema: {
+      type: "object",
+      properties: {
+        id: {
+          type: "string",
+          pattern: "^u-\\d{4}$",
+          errors: {
+            syntax: "Invalid id",
+            type: "Invalid id type",
+            pattern: "Invalid id pattern",
+          },
+        },
+        name: {
+          type: "string",
+          pattern: "^[A-Z][a-zA-Z]+ [A-Z][a-zA-Z]+$",
+          minLength: 5,
+          maxLength: 30,
+          errors: {
+            syntax: "Invalid name",
+            type: "Invalid name type",
+            pattern: "Invalid name format. Expected 'Firstname Lastname'",
+            minLength: "name too short",
+            maxLength: "name too long",
+          },
+        },
+        email: {
+          type: "string",
+          format: "email",
+          maxLength: 30,
+          errors: {
+            syntax: "Invalid email",
+            type: "Invalid email type",
+            maxLength: "Email too long",
+          },
+        },
+        age: {
+          type: "integer",
+          minimum: 18,
+          maximum: 90,
+          errors: {
+            syntax: "Invalid age",
+            type: "Invalid age type",
+            minimum: "Age below 18",
+            maximum: "Age above 90",
+          },
+        },
+        flags: {
+          type: "<any>",
+          types: [
+            { type: "object", maxProperties: 5 },
+            { type: "mapped", maxKeys: 5 },
+          ],
+        },
+        "more-data": {
+          type: "<not>",
+          types: ["object", "array", "mapped"],
+        },
+      },
+      // required: ["id", "name", "email", "age"],
+      required: true,
+      optional: ["flags", "more-data"],
+      maxProperties: 7,
+      additionalProperties: true,
+      errors: {
+        syntax: "Malformed data",
+        type: "Invalid data type",
+        keySyntax: "Invalid data property",
+        null: "Null data",
+        additionalProperty: "Extra property",
+        required: "Missing required properties",
+      },
+    },
+  },
+);
+```
+
+Output:
+
+```sh
+{
+  id: "u-1234",
+  name: "Adam El",
+  email: "adam@gmail.com",
+  age: 30,
+  "more-data": "Thank God and The Holy Virgin Mary!",
+  "account.balance": 1000.5,
+  "": null,
+}
 ```
 
 ## ✨ Features
 
+- ✨ Support for type validated parsing for both RJSON and JSON.
 - ⚡ Fast parser with direct character scanning (recursive descent parsing).
 - 📦 Smaller than JSON for many real-world payloads
 - 🌐 URL-friendly syntax
@@ -136,7 +370,7 @@ bun run benchmark:bun
 import { RJSON } from "@bepalo/rjson";
 
 const user = RJSON.parse(
-  "(name:'Natnael',age:28,active:T,tasks:_('push','deploy','sleep')_)",
+  "(name:'Adam',age:30,active:T,tasks:_('push','deploy','sleep')_)",
 );
 
 console.log(user);
@@ -146,8 +380,8 @@ Output:
 
 ```js
 {
-  name: "Natnael",
-  age: 28,
+  name: "Adam",
+  age: 30,
   active: true,
   tasks: [ "push", "deploy", "sleep" ],
 }
@@ -159,8 +393,8 @@ Output:
 import { RJSON } from "@bepalo/rjson";
 
 const text = RJSON.stringify({
-  name: "Natnael",
-  age: 28,
+  name: "Adam",
+  age: 30,
   active: true,
 });
 
@@ -170,7 +404,7 @@ console.log(text);
 Output:
 
 ```txt
-(name:'Natnael',age:28,active:T)
+(name:'Adam',age:30,active:T)
 ```
 
 ### Stringify arrays
@@ -210,8 +444,8 @@ Output:
 ```ts
 import { rjson } from "@bepalo/rjson";
 
-const name = "Natnael";
-const age = 28;
+const name = "Adam";
+const age = 30;
 
 const user = rjson`(name:'${name}',age:${age},active:T)`;
 
@@ -222,8 +456,8 @@ Output:
 
 ```js
 {
-  name: "Natnael",
-  age: 28,
+  name: "Adam",
+  age: 30,
   active: true,
 }
 ```
@@ -392,7 +626,7 @@ I -> Infinity
 Examples:
 
 ```txt
-age:28
+age:30
 price:19.99
 distance:1.5e6
 ```
