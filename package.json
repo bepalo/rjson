@@ -1,6 +1,6 @@
 {
   "name": "@bepalo/rjson",
-  "version": "3.3.13",
+  "version": "3.4.14",
   "description": "A compact, URL-friendly serialization format that is smaller than JSON while remaining human-readable and fast to parse.",
   "author": "Natnael Eshetu",
   "license": "MIT",
